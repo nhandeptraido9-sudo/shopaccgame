@@ -111,7 +111,7 @@ button,input{font-family:inherit}
     color:#526071;font-weight:bold;
 }
 
-/* MODAL CHỌN GÓI 1 -> 8 THEO MỨC GIÁ */
+/* MODAL CHỌN GÓI 1 -> 8 */
 .modal-overlay{
     display:none;position:fixed;inset:0;background:#0009;
     z-index:99999;align-items:center;justify-content:center;
@@ -166,11 +166,13 @@ button,input{font-family:inherit}
 
 .form-group{margin-bottom:14px;text-align:left}
 .form-group label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px;color:#182238}
-.form-group input{
+.logged-user-box{
     width:100%;padding:11px 13px;border:2px solid #cbd5e1;border-radius:10px;
-    font-size:14px;outline:none;
+    font-size:14px;font-weight:bold;background:#f1f5f9;color:#0f172a;
 }
-.form-group input:focus{border-color:#5137df}
+.logged-user-box.empty{
+    background:#fef2f2;border-color:#fca5a5;color:#991b1b;font-weight:normal;
+}
 
 .api-result{
     display:none;margin:12px 0 16px;padding:12px 14px;border-radius:12px;
@@ -187,13 +189,12 @@ button,input{font-family:inherit}
 }
 
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
-.modal-actions a,.modal-actions button{
-    flex:1;min-width:120px;padding:12px;border-radius:10px;
+.modal-actions button{
+    flex:1;min-width:140px;padding:12px;border-radius:10px;
     font-weight:bold;font-size:13px;text-align:center;cursor:pointer;border:0;
 }
 .btn-confirm{background:linear-gradient(90deg,#10b981,#059669);color:#fff}
 .btn-confirm:disabled{opacity:.6;cursor:not-allowed}
-.btn-deposit{background:#1677ff;color:#fff}
 .btn-copy{background:#5137df;color:#fff}
 .btn-cancel{background:#e2e8f0;color:#1e293b}
 
@@ -228,7 +229,7 @@ button,input{font-family:inherit}
 
 <section class="hero">
     <h2>🌱 ACC GARDEN TOWER DEFENSE</h2>
-    <p>Chọn mức giá <b>0K</b>, <b>10K</b> hoặc <b>20K</b> — mỗi mức giá đều có đủ <b>Gói 1 đến Gói 8</b> để bạn chọn và mua nhanh qua hệ thống ShopKarot.</p>
+    <p>Chọn mức giá <b>0K</b>, <b>10K</b> hoặc <b>20K</b> — mỗi mức giá đều có đủ <b>Gói 1 đến Gói 8</b> để bạn chọn và mua nhanh.</p>
 </section>
 
 <div class="filter-bar">
@@ -289,33 +290,32 @@ button,input{font-family:inherit}
 
 </main>
 
-<!-- MODAL CHỌN GÓI 1 -> 8 CỦA MỨC GIÁ ĐÃ CHỌN -->
+<!-- MODAL CHỌN GÓI 1 -> 8 -->
 <div id="accModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
         <button type="button" class="modal-close" onclick="closeAccModal()" aria-label="Đóng">×</button>
         <h3 id="modalTitle">Chọn Gói 1 – Gói 8</h3>
-        <p id="modalSub" class="modal-sub">Nhấn vào Gói 1 đến Gói 8 rồi nhập tài khoản ShopKarot để mua.</p>
+        <p id="modalSub" class="modal-sub">Nhấn vào Gói 1 đến Gói 8 rồi bấm mua.</p>
 
         <div id="slotGrid" class="slot-grid"></div>
 
         <div class="selected-summary">
             <div class="selected-top">
-                <span id="selectedName" class="selected-name">Đang chọn: Gói 1</span>
+                <span id="selectedName" class="selected-name">Đang chọn: Gói 8</span>
                 <span id="selectedPrice" class="selected-price">0 ₫</span>
             </div>
             <p id="selectedDesc" class="selected-desc"></p>
         </div>
 
         <div class="form-group">
-            <label for="buyerUsername">Tên tài khoản ShopKarot của bạn:</label>
-            <input id="buyerUsername" type="text" placeholder="Nhập username đã đăng ký tại Shop..." autocomplete="username">
+            <label>Tên tài khoản ShopKarot của bạn:</label>
+            <div id="loggedUserDisplay" class="logged-user-box">Đang lấy tên khách hàng...</div>
         </div>
 
         <div id="apiResultBox" class="api-result"></div>
 
         <div class="modal-actions">
-            <button type="button" id="confirmBuyBtn" class="btn-confirm" onclick="submitBuyAcc()">🛒 Xác nhận mua</button>
-            <a class="btn-deposit" href="naptien.html">💰 Nạp tiền</a>
+            <button type="button" id="confirmBuyBtn" class="btn-confirm" onclick="submitBuyAcc()">🛒 Mua Gói 8 (0K)</button>
             <button type="button" class="btn-cancel" onclick="closeAccModal()">Đóng</button>
         </div>
     </div>
@@ -377,11 +377,66 @@ filterButtons.forEach(function(btn){
     });
 });
 
-function getSavedUsername(){
-    return localStorage.getItem("shop_username")
-        || localStorage.getItem("username")
-        || localStorage.getItem("user")
-        || "";
+/* LẤY TÊN KHÁCH HÀNG ĐANG ĐĂNG NHẬP */
+function extractUsernameFromValue(raw){
+    if(!raw) return "";
+    const trimmed = String(raw).trim();
+    if(!trimmed) return "";
+
+    if(trimmed.startsWith("{")){
+        try{
+            const parsed = JSON.parse(trimmed);
+            if(parsed && typeof parsed === "object"){
+                return String(
+                    parsed.username
+                    || parsed.user
+                    || parsed.account
+                    || parsed.name
+                    || ""
+                ).trim();
+            }
+        }catch(_err){
+            return "";
+        }
+    }
+    return trimmed;
+}
+
+function getLoggedInUsername(){
+    const keys = [
+        "loggedInUser",
+        "currentUser",
+        "shop_username",
+        "shop_user",
+        "username",
+        "user",
+        "account"
+    ];
+
+    for(let i = 0; i < keys.length; i++){
+        const k = keys[i];
+        const fromLocal = extractUsernameFromValue(localStorage.getItem(k));
+        if(fromLocal) return fromLocal;
+
+        const fromSession = extractUsernameFromValue(sessionStorage.getItem(k));
+        if(fromSession) return fromSession;
+    }
+    return "";
+}
+
+function refreshLoggedUserUI(){
+    const username = getLoggedInUsername();
+    const displayEl = document.getElementById("loggedUserDisplay");
+    if(!displayEl) return username;
+
+    if(username){
+        displayEl.textContent = "👤 " + username;
+        displayEl.classList.remove("empty");
+    }else{
+        displayEl.textContent = "Chưa phát hiện tài khoản đăng nhập (vui lòng đăng nhập tại trang Khách hàng)";
+        displayEl.classList.add("empty");
+    }
+    return username;
 }
 
 function setResultBox(type, htmlContent){
@@ -418,7 +473,7 @@ function selectSlot(slotNumber){
 
     document.getElementById("selectedName").textContent = "Đang chọn: Gói " + safeSlot + " (" + currentTierTag + " • Mã: " + code + ")";
     document.getElementById("selectedPrice").textContent = formatVND(currentTierPrice);
-    document.getElementById("selectedDesc").textContent = "Mức giá " + currentTierTag + " — Gói số " + safeSlot + "/8. Nhập tên tài khoản ShopKarot để xác nhận mua.";
+    document.getElementById("selectedDesc").textContent = "Mức giá " + currentTierTag + " — Gói số " + safeSlot + "/8.";
 
     const confirmBtn = document.getElementById("confirmBuyBtn");
     if(confirmBtn){
@@ -460,15 +515,11 @@ function openTierModal(price, tierTag){
     lastAccountText = "";
 
     document.getElementById("modalTitle").textContent = "Chọn Gói 1 – Gói 8 (Mức giá " + currentTierTag + ")";
-    document.getElementById("modalSub").textContent = "Danh sách 8 gói mức " + currentTierTag + ". Chọn 1 gói bên dưới rồi nhập username để mua.";
+    document.getElementById("modalSub").textContent = "Danh sách 8 gói mức " + currentTierTag + ". Chọn 1 gói bên dưới rồi bấm mua.";
 
     renderEightSlots();
-    selectSlot(1);
-
-    const input = document.getElementById("buyerUsername");
-    if(input && !input.value){
-        input.value = getSavedUsername();
-    }
+    selectSlot(8);
+    refreshLoggedUserUI();
 
     modal.style.display = "flex";
     document.body.style.overflow = "hidden";
@@ -501,23 +552,19 @@ function copyAccountInfo(){
 async function submitBuyAcc(){
     if(!selectedSlotData) return;
 
-    const usernameInput = document.getElementById("buyerUsername");
     const confirmBtn = document.getElementById("confirmBuyBtn");
-    const username = usernameInput ? usernameInput.value.trim() : "";
+    const username = refreshLoggedUserUI();
 
     if(!username){
-        setResultBox("error", "⚠️ Vui lòng nhập <b>tên tài khoản ShopKarot</b> trước khi mua.");
-        if(usernameInput) usernameInput.focus();
+        setResultBox("error", "⚠️ Không tìm thấy tài khoản khách hàng đăng nhập. Vui lòng đăng nhập trước khi mua.");
         return;
     }
-
-    localStorage.setItem("shop_username", username);
 
     if(confirmBtn){
         confirmBtn.disabled = true;
         confirmBtn.textContent = "⏳ Đang xử lý...";
     }
-    setResultBox("loading", "⏳ Đang gửi yêu cầu mua <b>" + escapeHtml(selectedSlotData.name) + "</b> lên hệ thống...");
+    setResultBox("loading", "⏳ Đang gửi yêu cầu mua <b>" + escapeHtml(selectedSlotData.name) + "</b> cho tài khoản <b>" + escapeHtml(username) + "</b>...");
 
     try{
         const body = new URLSearchParams({
@@ -572,7 +619,7 @@ async function submitBuyAcc(){
             setResultBox("error", "❌ " + escapeHtml(errMsg));
             if(confirmBtn){
                 confirmBtn.disabled = false;
-                confirmBtn.textContent = "🛒 Thử mua lại";
+                confirmBtn.textContent = "🛒 Mua Gói " + selectedSlotData.slot + " (" + selectedSlotData.tier + ")";
             }
         }
     }catch(error){
@@ -580,7 +627,7 @@ async function submitBuyAcc(){
         setResultBox("error", "❌ Lỗi kết nối tới máy chủ ShopKarot. Vui lòng thử lại sau ít phút.");
         if(confirmBtn){
             confirmBtn.disabled = false;
-            confirmBtn.textContent = "🛒 Thử mua lại";
+            confirmBtn.textContent = "🛒 Mua Gói " + selectedSlotData.slot + " (" + selectedSlotData.tier + ")";
         }
     }
 }
