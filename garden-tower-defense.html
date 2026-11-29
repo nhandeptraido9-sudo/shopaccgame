@@ -70,14 +70,14 @@ button,input{font-family:inherit}
     background:#5137df;border-color:#5137df;color:#fff;
 }
 
-/* LƯỚI GÓI ACC */
+/* LƯỚI MỨC GIÁ */
 .grid{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
     gap:15px;padding:6px 16px 32px;
 }
 .card{
     min-width:0;background:#fff;border:2px solid #b6c5ff;
-    border-radius:16px;padding:10px;text-align:center;
+    border-radius:16px;padding:12px;text-align:center;
     display:flex;flex-direction:column;justify-content:space-between;
     box-shadow:0 3px 12px #00000008;transition:.2s;
 }
@@ -94,9 +94,9 @@ button,input{font-family:inherit}
     border-radius:999px;background:#eef2ff;color:#4934d3;
     font-size:11px;font-weight:bold;
 }
-.card h3{font-size:15px;line-height:1.35;margin:8px 4px 6px}
-.desc{font-size:12px;color:#526071;line-height:1.45;margin:0 4px 10px;min-height:34px}
-.price{display:block;margin:4px 0 10px;color:#d01018;font-size:16px;font-weight:900}
+.card h3{font-size:16px;line-height:1.35;margin:8px 4px 6px}
+.desc{font-size:12px;color:#526071;line-height:1.45;margin:0 4px 10px}
+.price{display:block;margin:4px 0 10px;color:#d01018;font-size:17px;font-weight:900}
 .btn{
     display:block;padding:11px 8px;border:0;width:100%;cursor:pointer;
     background:linear-gradient(90deg,#1598f4,#5968dc);
@@ -111,7 +111,7 @@ button,input{font-family:inherit}
     color:#526071;font-weight:bold;
 }
 
-/* MODAL CHỌN GÓI 1 -> 8 VÀ MUA */
+/* MODAL CHỌN GÓI 1 -> 8 THEO MỨC GIÁ */
 .modal-overlay{
     display:none;position:fixed;inset:0;background:#0009;
     z-index:99999;align-items:center;justify-content:center;
@@ -132,7 +132,6 @@ button,input{font-family:inherit}
 .modal-box h3{margin:0 0 6px;color:#5137df;font-size:20px}
 .modal-sub{font-size:13px;color:#64748b;margin:0 0 14px}
 
-/* LƯỚI GÓI 1 ĐẾN 8 */
 .slot-grid{
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
     gap:10px;margin-bottom:16px;
@@ -208,10 +207,8 @@ button,input{font-family:inherit}
 @media(max-width:520px){
     .header{padding:12px}
     .logo-icon{width:54px;height:54px;font-size:16px}
-    .grid{gap:10px;padding:6px 10px 26px}
-    .pic{min-height:120px;font-size:16px}
-    .card h3{font-size:13px}
-    .price{font-size:14px}
+    .grid{grid-template-columns:1fr;gap:10px;padding:6px 10px 26px}
+    .pic{min-height:120px;font-size:17px}
 }
 </style>
 </head>
@@ -231,73 +228,73 @@ button,input{font-family:inherit}
 
 <section class="hero">
     <h2>🌱 ACC GARDEN TOWER DEFENSE</h2>
-    <p>Bấm mua gói để mở danh sách <b>Gói 1 đến Gói 8</b>, chọn gói bạn muốn và nhập tài khoản ShopKarot để đặt mua.</p>
+    <p>Chọn mức giá <b>0K</b>, <b>10K</b> hoặc <b>20K</b> — mỗi mức giá đều có đủ <b>Gói 1 đến Gói 8</b> để bạn chọn và mua nhanh qua hệ thống ShopKarot.</p>
 </section>
 
 <div class="filter-bar">
-    <input id="searchAcc" class="search" type="search" placeholder="🔎 Tìm gói 0K, 10K, 20K..." aria-label="Tìm kiếm gói acc">
+    <input id="searchAcc" class="search" type="search" placeholder="🔎 Tìm mức giá 0K, 10K, 20K..." aria-label="Tìm kiếm mức giá">
     <button type="button" class="filter-btn active" data-price-filter="all">Tất cả</button>
-    <button type="button" class="filter-btn" data-price-filter="0">0K</button>
-    <button type="button" class="filter-btn" data-price-filter="10000">10K</button>
-    <button type="button" class="filter-btn" data-price-filter="20000">20K</button>
+    <button type="button" class="filter-btn" data-price-filter="0">0K (Gói 1–8)</button>
+    <button type="button" class="filter-btn" data-price-filter="10000">10K (Gói 1–8)</button>
+    <button type="button" class="filter-btn" data-price-filter="20000">20K (Gói 1–8)</button>
 </div>
 
-<main class="grid" id="accGrid">
+<main class="grid" id="priceGrid">
 
-    <!-- GÓI 0K -->
+    <!-- MỨC GIÁ 0K (GÓI 1 - 8) -->
     <div class="card" data-price="0">
         <div>
-            <div class="pic">GTD 0K<br>FREE</div>
-            <span class="code-tag">MỨC GIÁ: 0K</span>
+            <div class="pic">GÓI 0K<br>GÓI 1 – 8</div>
+            <span class="code-tag">8 GÓI (GÓI 1 – GÓI 8)</span>
             <h3>Acc Garden Tower Defense 0K</h3>
-            <p class="desc">Bấm mua gói để chọn từ Gói 1 đến Gói 8 (mức 0K).</p>
+            <p class="desc">Bao gồm Gói 1, Gói 2, Gói 3, Gói 4, Gói 5, Gói 6, Gói 7, Gói 8 đồng giá 0K.</p>
         </div>
         <div>
-            <b class="price">0 ₫</b>
-            <button type="button" class="btn" onclick="openPackagePicker(0, 1)">MUA GÓI (1–8) →</button>
+            <b class="price">0 ₫ / gói</b>
+            <button type="button" class="btn" onclick="openTierModal(0, '0K')">CHỌN GÓI 0K (1–8) →</button>
         </div>
     </div>
 
-    <!-- GÓI 10K -->
+    <!-- MỨC GIÁ 10K (GÓI 1 - 8) -->
     <div class="card" data-price="10000">
         <div>
-            <div class="pic">GTD 10K<br>LITE</div>
-            <span class="code-tag">MỨC GIÁ: 10K</span>
+            <div class="pic">GÓI 10K<br>GÓI 1 – 8</div>
+            <span class="code-tag">8 GÓI (GÓI 1 – GÓI 8)</span>
             <h3>Acc Garden Tower Defense 10K</h3>
-            <p class="desc">Bấm mua gói để chọn từ Gói 1 đến Gói 8 (mức 10K).</p>
+            <p class="desc">Bao gồm Gói 1, Gói 2, Gói 3, Gói 4, Gói 5, Gói 6, Gói 7, Gói 8 đồng giá 10K.</p>
         </div>
         <div>
-            <b class="price">10.000 ₫</b>
-            <button type="button" class="btn" onclick="openPackagePicker(10000, 1)">MUA GÓI (1–8) →</button>
+            <b class="price">10.000 ₫ / gói</b>
+            <button type="button" class="btn" onclick="openTierModal(10000, '10K')">CHỌN GÓI 10K (1–8) →</button>
         </div>
     </div>
 
-    <!-- GÓI 20K -->
+    <!-- MỨC GIÁ 20K (GÓI 1 - 8) -->
     <div class="card" data-price="20000">
         <div>
-            <div class="pic">GTD 20K<br>PLUS</div>
-            <span class="code-tag">MỨC GIÁ: 20K</span>
+            <div class="pic">GÓI 20K<br>GÓI 1 – 8</div>
+            <span class="code-tag">8 GÓI (GÓI 1 – GÓI 8)</span>
             <h3>Acc Garden Tower Defense 20K</h3>
-            <p class="desc">Bấm mua gói để chọn từ Gói 1 đến Gói 8 (mức 20K).</p>
+            <p class="desc">Bao gồm Gói 1, Gói 2, Gói 3, Gói 4, Gói 5, Gói 6, Gói 7, Gói 8 đồng giá 20K.</p>
         </div>
         <div>
-            <b class="price">20.000 ₫</b>
-            <button type="button" class="btn" onclick="openPackagePicker(20000, 1)">MUA GÓI (1–8) →</button>
+            <b class="price">20.000 ₫ / gói</b>
+            <button type="button" class="btn" onclick="openTierModal(20000, '20K')">CHỌN GÓI 20K (1–8) →</button>
         </div>
     </div>
 
     <div id="emptyState" class="empty-box" style="display:none;">
-        Không tìm thấy gói acc Garden Tower Defense phù hợp.
+        Không tìm thấy mức giá phù hợp.
     </div>
 
 </main>
 
-<!-- MODAL CHỌN GÓI 1 ĐẾN 8 VÀ MUA -->
+<!-- MODAL CHỌN GÓI 1 -> 8 CỦA MỨC GIÁ ĐÃ CHỌN -->
 <div id="accModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
         <button type="button" class="modal-close" onclick="closeAccModal()" aria-label="Đóng">×</button>
-        <h3 id="modalTitle">Chọn gói Garden Tower Defense (Gói 1 – Gói 8)</h3>
-        <p class="modal-sub">Nhấn vào một ô từ <b>Gói 1</b> đến <b>Gói 8</b> để chọn trước khi xác nhận mua.</p>
+        <h3 id="modalTitle">Chọn Gói 1 – Gói 8</h3>
+        <p id="modalSub" class="modal-sub">Nhấn vào Gói 1 đến Gói 8 rồi nhập tài khoản ShopKarot để mua.</p>
 
         <div id="slotGrid" class="slot-grid"></div>
 
@@ -328,26 +325,16 @@ button,input{font-family:inherit}
 /* API APPS SCRIPT */
 const API_URL = "https://script.google.com/macros/s/AKfycby8ZMsAttaH50HIAVtC1rQawYrIaqg9ezU5hLinUnlYMiVwVlT-T77bcQ1NLy-9ViV28w/exec";
 
-/* CẤU HÌNH 8 GÓI (CÓ THỂ CHỈNH GIÁ/MÔ TẢ TỪNG GÓI 1 -> 8 TẠI ĐÂY) */
-const PACKAGE_SLOTS = [
-    { slot: 1, label: "Gói 1", price: 0,     note: "Khởi đầu / 0K" },
-    { slot: 2, label: "Gói 2", price: 10000, note: "Tiêu chuẩn / 10K" },
-    { slot: 3, label: "Gói 3", price: 20000, note: "Nâng cao / 20K" },
-    { slot: 4, label: "Gói 4", price: 10000, note: "Gói 4 (10K)" },
-    { slot: 5, label: "Gói 5", price: 10000, note: "Gói 5 (10K)" },
-    { slot: 6, label: "Gói 6", price: 20000, note: "Gói 6 (20K)" },
-    { slot: 7, label: "Gói 7", price: 20000, note: "Gói 7 (20K)" },
-    { slot: 8, label: "Gói 8", price: 20000, note: "Gói 8 (20K)" }
-];
-
 const searchAcc = document.getElementById("searchAcc");
 const filterButtons = document.querySelectorAll(".filter-btn");
-const cards = document.querySelectorAll("#accGrid .card");
+const cards = document.querySelectorAll("#priceGrid .card");
 const emptyState = document.getElementById("emptyState");
 const slotGrid = document.getElementById("slotGrid");
 
-let activePrice = "all";
-let selectedSlotObj = null;
+let activePriceFilter = "all";
+let currentTierPrice = 0;
+let currentTierTag = "0K";
+let selectedSlotData = null;
 let lastAccountText = "";
 
 function formatVND(amount){
@@ -362,7 +349,7 @@ function applyFilters(){
         const text = card.innerText.toLowerCase();
         const price = card.getAttribute("data-price");
         const matchKeyword = !keyword || text.includes(keyword);
-        const matchPrice = activePrice === "all" || price === activePrice;
+        const matchPrice = activePriceFilter === "all" || price === activePriceFilter;
 
         if(matchKeyword && matchPrice){
             card.style.display = "";
@@ -385,7 +372,7 @@ filterButtons.forEach(function(btn){
     btn.addEventListener("click", function(){
         filterButtons.forEach(function(b){ b.classList.remove("active"); });
         this.classList.add("active");
-        activePrice = this.getAttribute("data-price-filter") || "all";
+        activePriceFilter = this.getAttribute("data-price-filter") || "all";
         applyFilters();
     });
 });
@@ -412,65 +399,71 @@ function resetResultBox(){
     box.innerHTML = "";
 }
 
-function selectSlot(slotNumber, overridePrice){
-    const found = PACKAGE_SLOTS.find(function(item){ return item.slot === slotNumber; }) || PACKAGE_SLOTS[0];
-    const finalPrice = typeof overridePrice === "number" ? overridePrice : found.price;
+function selectSlot(slotNumber){
+    const safeSlot = Math.min(8, Math.max(1, Number(slotNumber) || 1));
+    const code = "GTD-" + currentTierTag + "-G" + safeSlot;
+    const name = "Garden Tower Defense (" + currentTierTag + ") - Gói " + safeSlot;
 
-    selectedSlotObj = {
-        slot: found.slot,
-        code: "GTD-G" + found.slot,
-        name: "Garden Tower Defense - " + found.label,
-        price: finalPrice,
-        note: found.note
+    selectedSlotData = {
+        tier: currentTierTag,
+        slot: safeSlot,
+        code: code,
+        name: name,
+        price: currentTierPrice
     };
 
     document.querySelectorAll(".slot-item").forEach(function(el){
-        el.classList.toggle("active", Number(el.getAttribute("data-slot")) === found.slot);
+        el.classList.toggle("active", Number(el.getAttribute("data-slot")) === safeSlot);
     });
 
-    document.getElementById("selectedName").textContent = "Đang chọn: " + found.label + " (Mã: " + selectedSlotObj.code + ")";
-    document.getElementById("selectedPrice").textContent = formatVND(finalPrice);
-    document.getElementById("selectedDesc").textContent = "Gói " + found.slot + "/8 — " + found.note + ". Vui lòng nhập tài khoản ShopKarot để mua.";
+    document.getElementById("selectedName").textContent = "Đang chọn: Gói " + safeSlot + " (" + currentTierTag + " • Mã: " + code + ")";
+    document.getElementById("selectedPrice").textContent = formatVND(currentTierPrice);
+    document.getElementById("selectedDesc").textContent = "Mức giá " + currentTierTag + " — Gói số " + safeSlot + "/8. Nhập tên tài khoản ShopKarot để xác nhận mua.";
 
     const confirmBtn = document.getElementById("confirmBuyBtn");
     if(confirmBtn){
         confirmBtn.disabled = false;
-        confirmBtn.textContent = "🛒 Xác nhận mua " + found.label;
+        confirmBtn.textContent = "🛒 Mua Gói " + safeSlot + " (" + currentTierTag + ")";
     }
     resetResultBox();
 }
 
-function renderSlotGrid(preferredPrice){
+function renderEightSlots(){
     if(!slotGrid) return;
     slotGrid.innerHTML = "";
 
-    PACKAGE_SLOTS.forEach(function(item){
-        const displayPrice = (typeof preferredPrice === "number" && item.slot === 1) ? preferredPrice : item.price;
+    for(let i = 1; i <= 8; i++){
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "slot-item";
-        btn.setAttribute("data-slot", String(item.slot));
+        btn.setAttribute("data-slot", String(i));
         btn.innerHTML =
-            '<span class="slot-badge">' + item.label + '</span>' +
-            '<div class="slot-title">Gói số ' + item.slot + '</div>' +
-            '<div class="slot-price">' + formatVND(displayPrice) + '</div>' +
-            '<div class="slot-note">' + item.note + '</div>';
+            '<span class="slot-badge">Gói ' + i + '</span>' +
+            '<div class="slot-title">Gói số ' + i + '</div>' +
+            '<div class="slot-price">' + formatVND(currentTierPrice) + '</div>' +
+            '<div class="slot-note">Mức ' + currentTierTag + '</div>';
 
         btn.addEventListener("click", function(){
-            selectSlot(item.slot, displayPrice);
+            selectSlot(i);
         });
 
         slotGrid.appendChild(btn);
-    });
+    }
 }
 
-function openPackagePicker(cardPrice, defaultSlot){
+function openTierModal(price, tierTag){
     const modal = document.getElementById("accModal");
     if(!modal) return;
 
+    currentTierPrice = Number(price) || 0;
+    currentTierTag = String(tierTag || "0K");
     lastAccountText = "";
-    renderSlotGrid(cardPrice);
-    selectSlot(defaultSlot || 1, cardPrice);
+
+    document.getElementById("modalTitle").textContent = "Chọn Gói 1 – Gói 8 (Mức giá " + currentTierTag + ")";
+    document.getElementById("modalSub").textContent = "Danh sách 8 gói mức " + currentTierTag + ". Chọn 1 gói bên dưới rồi nhập username để mua.";
+
+    renderEightSlots();
+    selectSlot(1);
 
     const input = document.getElementById("buyerUsername");
     if(input && !input.value){
@@ -506,7 +499,7 @@ function copyAccountInfo(){
 }
 
 async function submitBuyAcc(){
-    if(!selectedSlotObj) return;
+    if(!selectedSlotData) return;
 
     const usernameInput = document.getElementById("buyerUsername");
     const confirmBtn = document.getElementById("confirmBuyBtn");
@@ -524,16 +517,17 @@ async function submitBuyAcc(){
         confirmBtn.disabled = true;
         confirmBtn.textContent = "⏳ Đang xử lý...";
     }
-    setResultBox("loading", "⏳ Đang gửi yêu cầu mua <b>" + escapeHtml(selectedSlotObj.name) + "</b> lên hệ thống...");
+    setResultBox("loading", "⏳ Đang gửi yêu cầu mua <b>" + escapeHtml(selectedSlotData.name) + "</b> lên hệ thống...");
 
     try{
         const body = new URLSearchParams({
             action: "buyAcc",
             game: "garden-tower-defense",
-            packageNumber: String(selectedSlotObj.slot),
-            code: selectedSlotObj.code,
-            packageName: selectedSlotObj.name,
-            price: String(selectedSlotObj.price),
+            tier: selectedSlotData.tier,
+            packageNumber: String(selectedSlotData.slot),
+            code: selectedSlotData.code,
+            packageName: selectedSlotData.name,
+            price: String(selectedSlotData.price),
             username: username
         });
 
