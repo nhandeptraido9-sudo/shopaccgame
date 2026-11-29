@@ -1230,112 +1230,82 @@ async function addAccount(){
 
 
 /* =================================================
-   THÊM ACC GARDEN TOWER DEFENSE
+   THÊM ACC GARDEN TOWER DEFENSE -> SHEET GTD
 ================================================= */
 
 async function addGardenTowerAccount(){
 
-    const price =
-        document
-        .getElementById("gtdPrice")
-        .value;
-
-    const pack =
-        document
-        .getElementById("gtdPackage")
-        .value;
-
-    const name =
-        document
-        .getElementById("gtdAccName")
-        .value
-        .trim();
-
-    const pass =
-        document
-        .getElementById("gtdAccPass")
-        .value
-        .trim();
+    const price = Number(document.getElementById("gtdPrice").value || 0);
+    const pack = document.getElementById("gtdPackage").value;
+    const name = document.getElementById("gtdAccName").value.trim();
+    const pass = document.getElementById("gtdAccPass").value.trim();
 
     if(!name || !pass){
-
         showMessage(
             "gtdAddMessage",
             "Vui lòng nhập tên tài khoản và mật khẩu Garden Tower Defense.",
             false
         );
-
         return;
-
     }
 
+    const tierTag = price === 0 ? "0K" : (price / 1000) + "K";
+
     try{
+        const result = await api({
+            action: "addAcc",
+            game: "GTD",
+            targetSheet: "GTD",
+            folder: tierTag,
+            tier: tierTag,
+            price: price,
+            package: pack,
+            username: name,
+            password: pass,
+            accountName: name,
+            accountPass: pass
+        });
 
-        const result =
-            await api({
-
-                action:"addAccount",
-
-                game:"garden-tower-defense",
-
-                price:Number(price),
-
-                package:pack,
-
-                accountName:name,
-
-                accountPass:pass
-
-            });
-
-        if(result.ok){
-
+        if(result && result.ok){
+            const sheetLabel = result.sheetName || "GTD";
             showMessage(
                 "gtdAddMessage",
-                "Đã thêm acc Garden Tower Defense (Gói " +
+                "Đã thêm acc Garden Tower Defense vào sheet " +
+                sheetLabel +
+                " (Gói " +
                 pack +
                 " - " +
                 money(price) +
                 "). ID: " +
-                result.id,
+                (result.id || ""),
                 true
             );
 
-            document
-            .getElementById("gtdAccName")
-            .value = "";
+            document.getElementById("gtdAccName").value = "";
+            document.getElementById("gtdAccPass").value = "";
 
-            document
-            .getElementById("gtdAccPass")
-            .value = "";
-
-            await loadAccounts();
-
+            if(typeof loadAccounts === "function"){
+                await loadAccounts();
+            }
         }
         else{
-
             showMessage(
                 "gtdAddMessage",
-                result.message || "Không thể thêm acc Garden Tower Defense.",
+                (result && result.message) || "Không thể thêm acc Garden Tower Defense.",
                 false
             );
-
         }
-
     }
     catch(error){
-
+        console.error(error);
         showMessage(
             "gtdAddMessage",
             "Không kết nối được Apps Script.",
             false
         );
-
     }
 
 }
-
-
 /* =================================================
    LOAD ACCOUNTS
 ================================================= */
