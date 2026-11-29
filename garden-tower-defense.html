@@ -229,7 +229,7 @@ button,input{font-family:inherit}
 
 <section class="hero">
     <h2>🌱 ACC GARDEN TOWER DEFENSE</h2>
-    <p>Chọn mức giá <b>0K</b>, <b>10K</b> hoặc <b>20K</b> — mỗi mức giá đều có đủ <b>Gói 1 đến Gói 8</b> để bạn chọn và mua nhanh.</p>
+    <p>Chọn mức giá <b>0K</b>, <b>10K</b> hoặc <b>20K</b> — mỗi mức giá đều có đủ <b>Gói 1 đến Gói 8</b> để bạn chọn và mua nhanh. Riêng mức <b>0K</b> áp dụng giới hạn <b>1 lần / 24 giờ</b>.</p>
 </section>
 
 <div class="filter-bar">
@@ -246,9 +246,9 @@ button,input{font-family:inherit}
     <div class="card" data-price="0">
         <div>
             <div class="pic">GÓI 0K<br>GÓI 1 – 8</div>
-            <span class="code-tag">8 GÓI (GÓI 1 – GÓI 8)</span>
+            <span class="code-tag">8 GÓI (GÓI 1 – GÓI 8) • 1 LẦN / 24H</span>
             <h3>Acc Garden Tower Defense 0K</h3>
-            <p class="desc">Bao gồm Gói 1, Gói 2, Gói 3, Gói 4, Gói 5, Gói 6, Gói 7, Gói 8 đồng giá 0K.</p>
+            <p class="desc">Bao gồm Gói 1, Gói 2, Gói 3, Gói 4, Gói 5, Gói 6, Gói 7, Gói 8 đồng giá 0K (giới hạn 24 giờ).</p>
         </div>
         <div>
             <b class="price">0 ₫ / gói</b>
@@ -339,6 +339,16 @@ let lastAccountText = "";
 
 function formatVND(amount){
     return Number(amount || 0).toLocaleString("vi-VN") + " ₫";
+}
+
+function formatRemainingTime(ms){
+    const totalSec = Math.max(0, Math.floor(Number(ms || 0) / 1000));
+    const hours = Math.floor(totalSec / 3600);
+    const minutes = Math.floor((totalSec % 3600) / 60);
+    const seconds = totalSec % 60;
+    return [hours, minutes, seconds].map(function(v){
+        return String(v).padStart(2, "0");
+    }).join(":");
 }
 
 function applyFilters(){
@@ -473,7 +483,9 @@ function selectSlot(slotNumber){
 
     document.getElementById("selectedName").textContent = "Đang chọn: Gói " + safeSlot + " (" + currentTierTag + " • Mã: " + code + ")";
     document.getElementById("selectedPrice").textContent = formatVND(currentTierPrice);
-    document.getElementById("selectedDesc").textContent = "Mức giá " + currentTierTag + " — Gói số " + safeSlot + "/8.";
+    document.getElementById("selectedDesc").textContent = currentTierPrice === 0
+        ? "Mức giá 0K — Gói số " + safeSlot + "/8 (giới hạn 1 lần / 24 giờ)."
+        : "Mức giá " + currentTierTag + " — Gói số " + safeSlot + "/8.";
 
     const confirmBtn = document.getElementById("confirmBuyBtn");
     if(confirmBtn){
@@ -567,23 +579,24 @@ async function submitBuyAcc(){
     setResultBox("loading", "⏳ Đang gửi yêu cầu mua <b>" + escapeHtml(selectedSlotData.name) + "</b> cho tài khoản <b>" + escapeHtml(username) + "</b>...");
 
     try{
-        const body = new URLSearchParams({
-            action: "buyAcc",
+        const payload = {
+            action: "getAccount",
             game: "garden-tower-defense",
             tier: selectedSlotData.tier,
+            package: String(selectedSlotData.slot),
             packageNumber: String(selectedSlotData.slot),
             code: selectedSlotData.code,
             packageName: selectedSlotData.name,
-            price: String(selectedSlotData.price),
+            price: Number(selectedSlotData.price),
             username: username
-        });
+        };
 
         const response = await fetch(API_URL, {
             method: "POST",
             headers: {
-                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+                "Content-Type": "text/plain;charset=utf-8"
             },
-            body: body.toString()
+            body: JSON.stringify(payload)
         });
 
         if(!response.ok){
@@ -594,6 +607,7 @@ async function submitBuyAcc(){
 
         if(result && result.ok){
             const accInfo = result.account
+                || (result.accountName && result.accountPass ? ("TK: " + result.accountName + " | MK: " + result.accountPass) : "")
                 || (result.user && result.pass ? ("TK: " + result.user + " | MK: " + result.pass) : "")
                 || result.data
                 || "";
@@ -608,14 +622,20 @@ async function submitBuyAcc(){
             if(result.balance !== undefined){
                 successHtml += '<div style="margin-top:6px;">Số dư còn lại: <b>' + formatVND(result.balance) + '</b></div>';
             }
+            if(Number(selectedSlotData.price) === 0){
+                successHtml += '<div style="margin-top:6px;">⏳ Gói 0K đã ghi nhận lượt nhận hôm nay (giới hạn 1 lần / 24 giờ).</div>';
+            }
 
             setResultBox("success", successHtml);
             if(confirmBtn){
                 confirmBtn.textContent = "✔️ Đã mua";
             }
         }else{
-            const errMsg = (result && (result.message || result.error))
+            let errMsg = (result && (result.message || result.error))
                 || "Không thể hoàn tất giao dịch. Vui lòng kiểm tra số dư hoặc liên hệ Admin.";
+            if(result && Number(result.remaining) > 0){
+                errMsg += " (Còn lại: " + formatRemainingTime(result.remaining) + ")";
+            }
             setResultBox("error", "❌ " + escapeHtml(errMsg));
             if(confirmBtn){
                 confirmBtn.disabled = false;
