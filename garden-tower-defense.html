@@ -111,14 +111,14 @@ button,input{font-family:inherit}
     color:#526071;font-weight:bold;
 }
 
-/* MODAL CHI TIẾT GÓI ACC */
+/* MODAL MUA ACC */
 .modal-overlay{
     display:none;position:fixed;inset:0;background:#0009;
     z-index:99999;align-items:center;justify-content:center;
     padding:15px;backdrop-filter:blur(2px);
 }
 .modal-box{
-    width:100%;max-width:440px;background:#fff;border-radius:18px;
+    width:100%;max-width:450px;background:#fff;border-radius:18px;
     padding:24px 20px;position:relative;border:2px solid #b6c5ff;
     box-shadow:0 16px 45px #00000040;
 }
@@ -127,16 +127,41 @@ button,input{font-family:inherit}
     font-size:28px;color:#64748b;cursor:pointer;
 }
 .modal-close:hover{color:#e21b23}
-.modal-box h3{margin:0 0 8px;color:#5137df;font-size:20px}
-.modal-price{color:#d01018;font-size:18px;font-weight:900;margin:6px 0 12px}
-.modal-detail{font-size:14px;line-height:1.55;color:#334155;margin:0 0 18px}
+.modal-box h3{margin:0 0 8px;color:#5137df;font-size:20px;padding-right:24px}
+.modal-price{color:#d01018;font-size:18px;font-weight:900;margin:6px 0 10px}
+.modal-detail{font-size:13px;line-height:1.55;color:#334155;margin:0 0 14px}
+
+.form-group{margin-bottom:14px;text-align:left}
+.form-group label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px;color:#182238}
+.form-group input{
+    width:100%;padding:11px 13px;border:2px solid #cbd5e1;border-radius:10px;
+    font-size:14px;outline:none;
+}
+.form-group input:focus{border-color:#5137df}
+
+.api-result{
+    display:none;margin:12px 0 16px;padding:12px 14px;border-radius:12px;
+    font-size:13px;line-height:1.55;word-break:break-word;
+}
+.api-result.success{background:#f0fdf4;border:1.5px solid #22c55e;color:#166534}
+.api-result.error{background:#fef2f2;border:1.5px solid #ef4444;color:#991b1b}
+.api-result.loading{background:#eff6ff;border:1.5px solid #3b82f6;color:#1e40af}
+
+.acc-credential{
+    margin-top:8px;padding:10px;border-radius:8px;
+    background:#fff;border:1px dashed #16a34a;
+    font-family:monospace;font-size:13px;color:#0f172a;
+}
+
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
 .modal-actions a,.modal-actions button{
-    flex:1;min-width:130px;padding:12px;border-radius:10px;
+    flex:1;min-width:120px;padding:12px;border-radius:10px;
     font-weight:bold;font-size:13px;text-align:center;cursor:pointer;border:0;
 }
+.btn-confirm{background:linear-gradient(90deg,#10b981,#059669);color:#fff}
+.btn-confirm:disabled{opacity:.6;cursor:not-allowed}
 .btn-deposit{background:#1677ff;color:#fff}
-.btn-customer{background:#10b981;color:#fff}
+.btn-copy{background:#5137df;color:#fff}
 .btn-cancel{background:#e2e8f0;color:#1e293b}
 
 /* MOBILE */
@@ -169,20 +194,22 @@ button,input{font-family:inherit}
 
 <section class="hero">
     <h2>🌱 ACC GARDEN TOWER DEFENSE</h2>
-    <p>Chọn gói tài khoản Garden Tower Defense phù hợp. Sau khi thanh toán, lưu mã gói và vào khu vực khách hàng hoặc liên hệ Admin để nhận thông tin.</p>
+    <p>Chọn gói tài khoản Garden Tower Defense phù hợp, nhập tên tài khoản ShopKarot của bạn và bấm xác nhận mua để hệ thống xử lý tự động.</p>
 </section>
 
 <div class="filter-bar">
-    <input id="searchAcc" class="search" type="search" placeholder="🔎 Tìm mã gói, mô tả..." aria-label="Tìm kiếm gói acc">
-    <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
-    <button type="button" class="filter-btn" data-filter="low">Dưới 30K</button>
-    <button type="button" class="filter-btn" data-filter="mid">30K – 70K</button>
-    <button type="button" class="filter-btn" data-filter="high">Trên 70K</button>
+    <input id="searchAcc" class="search" type="search" placeholder="🔎 Tìm mã gói (0K, 10K, 20K...)" aria-label="Tìm kiếm gói acc">
+    <button type="button" class="filter-btn active" data-price-filter="all">Tất cả</button>
+    <button type="button" class="filter-btn" data-price-filter="0">0K</button>
+    <button type="button" class="filter-btn" data-price-filter="10000">10K</button>
+    <button type="button" class="filter-btn" data-price-filter="20000">20K</button>
+    <button type="button" class="filter-btn" data-price-filter="30000">30K</button>
 </div>
 
 <main class="grid" id="accGrid">
 
-    <div class="card" data-price="0" data-tier="low">
+    <!-- GÓI 0K -->
+    <div class="card" data-price="0">
         <div>
             <div class="pic">GTD 0K<br>FREE</div>
             <span class="code-tag">MÃ GÓI: GTD0K</span>
@@ -191,11 +218,12 @@ button,input{font-family:inherit}
         </div>
         <div>
             <b class="price">0 ₫</b>
-            <button type="button" class="btn" onclick="openAccModal('GTD0K', 'Acc Garden Tower Defense 0K', '0 ₫', 'Gói acc 0K trải nghiệm nhanh, phù hợp người mới làm quen game.')">XEM &amp; MUA NGAY →</button>
+            <button type="button" class="btn" onclick="openAccModal('GTD0K', 'Acc Garden Tower Defense 0K', 0, 'Gói acc 0K trải nghiệm nhanh, phù hợp người mới làm quen game.')">MUA NGAY →</button>
         </div>
     </div>
 
-    <div class="card" data-price="10000" data-tier="low">
+    <!-- GÓI 10K -->
+    <div class="card" data-price="10000">
         <div>
             <div class="pic">GTD 10K<br>LITE</div>
             <span class="code-tag">MÃ GÓI: GTD10K</span>
@@ -204,11 +232,12 @@ button,input{font-family:inherit}
         </div>
         <div>
             <b class="price">10.000 ₫</b>
-            <button type="button" class="btn" onclick="openAccModal('GTD10K', 'Acc Garden Tower Defense 10K', '10.000 ₫', 'Gói acc 10K giá rẻ, tài khoản sạch dễ vào chơi ngay.')">XEM &amp; MUA NGAY →</button>
+            <button type="button" class="btn" onclick="openAccModal('GTD10K', 'Acc Garden Tower Defense 10K', 10000, 'Gói acc 10K giá rẻ, tài khoản sạch dễ vào chơi ngay.')">MUA NGAY →</button>
         </div>
     </div>
 
-    <div class="card" data-price="20000" data-tier="low">
+    <!-- GÓI 20K -->
+    <div class="card" data-price="20000">
         <div>
             <div class="pic">GTD 20K<br>PLUS</div>
             <span class="code-tag">MÃ GÓI: GTD20K</span>
@@ -217,59 +246,21 @@ button,input{font-family:inherit}
         </div>
         <div>
             <b class="price">20.000 ₫</b>
-            <button type="button" class="btn" onclick="openAccModal('GTD20K', 'Acc Garden Tower Defense 20K', '20.000 ₫', 'Gói acc 20K có sẵn tiến độ/tài nguyên hỗ trợ vượt ải thuận tiện.')">XEM &amp; MUA NGAY →</button>
+            <button type="button" class="btn" onclick="openAccModal('GTD20K', 'Acc Garden Tower Defense 20K', 20000, 'Gói acc 20K có sẵn tiến độ/tài nguyên hỗ trợ vượt ải thuận tiện.')">MUA NGAY →</button>
         </div>
     </div>
 
-    <div class="card" data-price="15000" data-tier="low">
+    <!-- GÓI THỨ 4 (BẠN CÓ THỂ ĐỔI GIÁ HOẶC XÓA KHỐI NÀY NẾU CHỈ DÙNG 0K, 10K, 20K) -->
+    <div class="card" data-price="30000">
         <div>
-            <div class="pic">GTD #01<br>STARTER</div>
-            <span class="code-tag">MÃ GÓI: GTD01</span>
-            <h3>Acc Garden Tower Defense Khởi Đầu</h3>
-            <p class="desc">Tài khoản sạch, có sẵn tài nguyên cơ bản để trải nghiệm sớm.</p>
+            <div class="pic">GTD 30K<br>PRO</div>
+            <span class="code-tag">MÃ GÓI: GTD30K</span>
+            <h3>Acc Garden Tower Defense 30K</h3>
+            <p class="desc">Gói acc 30K nhiều vật phẩm/đơn vị hỗ trợ vượt ải nhanh.</p>
         </div>
         <div>
-            <b class="price">15.000 ₫</b>
-            <button type="button" class="btn" onclick="openAccModal('GTD01', 'Acc Garden Tower Defense Khởi Đầu', '15.000 ₫', 'Tài khoản sạch, có sẵn tài nguyên cơ bản để trải nghiệm sớm.')">XEM &amp; MUA NGAY →</button>
-        </div>
-    </div>
-
-    <div class="card" data-price="25000" data-tier="low">
-        <div>
-            <div class="pic">GTD #02<br>FARM</div>
-            <span class="code-tag">MÃ GÓI: GTD02</span>
-            <h3>Acc Garden Tower Defense Cày Cuốc</h3>
-            <p class="desc">Đã mở khóa một số tháp/đơn vị hỗ trợ vượt ải nhanh hơn.</p>
-        </div>
-        <div>
-            <b class="price">25.000 ₫</b>
-            <button type="button" class="btn" onclick="openAccModal('GTD02', 'Acc Garden Tower Defense Cày Cuốc', '25.000 ₫', 'Đã mở khóa một số tháp/đơn vị hỗ trợ vượt ải nhanh hơn.')">XEM &amp; MUA NGAY →</button>
-        </div>
-    </div>
-
-    <div class="card" data-price="50000" data-tier="mid">
-        <div>
-            <div class="pic">GTD #03<br>PRO</div>
-            <span class="code-tag">MÃ GÓI: GTD03</span>
-            <h3>Acc Garden Tower Defense Nâng Cao</h3>
-            <p class="desc">Tiến độ tốt, nhiều vật phẩm/đơn vị hiếm, phù hợp leo màn cao.</p>
-        </div>
-        <div>
-            <b class="price">50.000 ₫</b>
-            <button type="button" class="btn" onclick="openAccModal('GTD03', 'Acc Garden Tower Defense Nâng Cao', '50.000 ₫', 'Tiến độ tốt, nhiều vật phẩm/đơn vị hiếm, phù hợp leo màn cao.')">XEM &amp; MUA NGAY →</button>
-        </div>
-    </div>
-
-    <div class="card" data-price="100000" data-tier="high">
-        <div>
-            <div class="pic">GTD #04<br>VIP</div>
-            <span class="code-tag">MÃ GÓI: GTD04</span>
-            <h3>Acc Garden Tower Defense VIP</h3>
-            <p class="desc">Gói cao cấp nhất trong danh mục, nhiều tài nguyên và đơn vị mạnh.</p>
-        </div>
-        <div>
-            <b class="price">100.000 ₫</b>
-            <button type="button" class="btn" onclick="openAccModal('GTD04', 'Acc Garden Tower Defense VIP', '100.000 ₫', 'Gói cao cấp nhất trong danh mục, nhiều tài nguyên và đơn vị mạnh.')">XEM &amp; MUA NGAY →</button>
+            <b class="price">30.000 ₫</b>
+            <button type="button" class="btn" onclick="openAccModal('GTD30K', 'Acc Garden Tower Defense 30K', 30000, 'Gói acc 30K nhiều vật phẩm/đơn vị hỗ trợ vượt ải nhanh.')">MUA NGAY →</button>
         </div>
     </div>
 
@@ -279,27 +270,44 @@ button,input{font-family:inherit}
 
 </main>
 
-<!-- MODAL CHI TIẾT -->
+<!-- MODAL MUA ACC -->
 <div id="accModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
         <button type="button" class="modal-close" onclick="closeAccModal()" aria-label="Đóng">×</button>
         <h3 id="modalTitle">Tên gói</h3>
         <div id="modalPrice" class="modal-price">0 ₫</div>
         <p id="modalDesc" class="modal-detail"></p>
-        <div class="modal-actions">
+
+        <div class="form-group" id="buyerFormGroup">
+            <label for="buyerUsername">Tên tài khoản ShopKarot của bạn:</label>
+            <input id="buyerUsername" type="text" placeholder="Nhập username đã đăng ký tại Shop..." autocomplete="username">
+        </div>
+
+        <div id="apiResultBox" class="api-result"></div>
+
+        <div class="modal-actions" id="modalActions">
+            <button type="button" id="confirmBuyBtn" class="btn-confirm" onclick="submitBuyAcc()">🛒 Xác nhận mua</button>
             <a class="btn-deposit" href="naptien.html">💰 Nạp tiền</a>
-            <a class="btn-customer" href="khach-hang.html">👤 Khu vực khách hàng</a>
             <button type="button" class="btn-cancel" onclick="closeAccModal()">Đóng</button>
         </div>
     </div>
 </div>
 
 <script>
+/* API APPS SCRIPT */
+const API_URL = "https://script.google.com/macros/s/AKfycby8ZMsAttaH50HIAVtC1rQawYrIaqg9ezU5hLinUnlYMiVwVlT-T77bcQ1NLy-9ViV28w/exec";
+
 const searchAcc = document.getElementById("searchAcc");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const cards = document.querySelectorAll("#accGrid .card");
 const emptyState = document.getElementById("emptyState");
-let activeTier = "all";
+let activePrice = "all";
+let currentPackage = null;
+let lastAccountText = "";
+
+function formatVND(amount){
+    return Number(amount || 0).toLocaleString("vi-VN") + " ₫";
+}
 
 function applyFilters(){
     const keyword = (searchAcc ? searchAcc.value : "").toLowerCase().trim();
@@ -307,11 +315,11 @@ function applyFilters(){
 
     cards.forEach(function(card){
         const text = card.innerText.toLowerCase();
-        const tier = card.getAttribute("data-tier");
+        const price = card.getAttribute("data-price");
         const matchKeyword = !keyword || text.includes(keyword);
-        const matchTier = activeTier === "all" || tier === activeTier;
+        const matchPrice = activePrice === "all" || price === activePrice;
 
-        if(matchKeyword && matchTier){
+        if(matchKeyword && matchPrice){
             card.style.display = "";
             visibleCount++;
         }else{
@@ -332,17 +340,56 @@ filterButtons.forEach(function(btn){
     btn.addEventListener("click", function(){
         filterButtons.forEach(function(b){ b.classList.remove("active"); });
         this.classList.add("active");
-        activeTier = this.getAttribute("data-filter") || "all";
+        activePrice = this.getAttribute("data-price-filter") || "all";
         applyFilters();
     });
 });
 
+function getSavedUsername(){
+    return localStorage.getItem("shop_username")
+        || localStorage.getItem("username")
+        || localStorage.getItem("user")
+        || "";
+}
+
+function setResultBox(type, htmlContent){
+    const box = document.getElementById("apiResultBox");
+    if(!box) return;
+    box.className = "api-result " + type;
+    box.innerHTML = htmlContent;
+    box.style.display = "block";
+}
+
+function resetResultBox(){
+    const box = document.getElementById("apiResultBox");
+    if(!box) return;
+    box.style.display = "none";
+    box.innerHTML = "";
+}
+
 function openAccModal(code, name, price, desc){
     const modal = document.getElementById("accModal");
     if(!modal) return;
+
+    currentPackage = { code: code, name: name, price: Number(price) || 0 };
+    lastAccountText = "";
+
     document.getElementById("modalTitle").textContent = name + " (" + code + ")";
-    document.getElementById("modalPrice").textContent = "Giá: " + price;
-    document.getElementById("modalDesc").textContent = desc + " — Vui lòng nạp đủ số dư và lưu mã gói " + code + " khi cần hỗ trợ.";
+    document.getElementById("modalPrice").textContent = "Giá: " + formatVND(price);
+    document.getElementById("modalDesc").textContent = desc;
+
+    const input = document.getElementById("buyerUsername");
+    if(input && !input.value){
+        input.value = getSavedUsername();
+    }
+
+    const confirmBtn = document.getElementById("confirmBuyBtn");
+    if(confirmBtn){
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = "🛒 Xác nhận mua";
+    }
+
+    resetResultBox();
     modal.style.display = "flex";
     document.body.style.overflow = "hidden";
 }
@@ -352,6 +399,108 @@ function closeAccModal(){
     if(!modal) return;
     modal.style.display = "none";
     document.body.style.overflow = "";
+}
+
+function escapeHtml(str){
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function copyAccountInfo(){
+    if(!lastAccountText) return;
+    navigator.clipboard.writeText(lastAccountText).then(function(){
+        alert("Đã sao chép thông tin tài khoản!");
+    }).catch(function(){
+        alert("Không thể tự động sao chép, vui lòng bôi đen để copy thủ công.");
+    });
+}
+
+async function submitBuyAcc(){
+    if(!currentPackage) return;
+
+    const usernameInput = document.getElementById("buyerUsername");
+    const confirmBtn = document.getElementById("confirmBuyBtn");
+    const username = usernameInput ? usernameInput.value.trim() : "";
+
+    if(!username){
+        setResultBox("error", "⚠️ Vui lòng nhập <b>tên tài khoản ShopKarot</b> trước khi mua.");
+        if(usernameInput) usernameInput.focus();
+        return;
+    }
+
+    localStorage.setItem("shop_username", username);
+
+    if(confirmBtn){
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "⏳ Đang xử lý...";
+    }
+    setResultBox("loading", "⏳ Đang gửi yêu cầu mua gói <b>" + escapeHtml(currentPackage.code) + "</b> lên hệ thống...");
+
+    try{
+        const body = new URLSearchParams({
+            action: "buyAcc",
+            game: "garden-tower-defense",
+            code: currentPackage.code,
+            packageName: currentPackage.name,
+            price: String(currentPackage.price),
+            username: username
+        });
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+            },
+            body: body.toString()
+        });
+
+        if(!response.ok){
+            throw new Error("HTTP " + response.status);
+        }
+
+        const result = await response.json();
+
+        if(result && result.ok){
+            const accInfo = result.account
+                || (result.user && result.pass ? ("TK: " + result.user + " | MK: " + result.pass) : "")
+                || result.data
+                || "";
+
+            lastAccountText = accInfo;
+
+            let successHtml = "✅ <b>Mua thành công!</b> " + escapeHtml(result.message || "Đơn hàng của bạn đã được ghi nhận.");
+            if(accInfo){
+                successHtml += '<div class="acc-credential">' + escapeHtml(accInfo) + '</div>'
+                    + '<div style="margin-top:8px;"><button type="button" class="btn-copy" style="padding:8px 12px;border:0;border-radius:8px;color:#fff;font-weight:bold;cursor:pointer;" onclick="copyAccountInfo()">📋 Sao chép thông tin acc</button></div>';
+            }
+            if(result.balance !== undefined){
+                successHtml += '<div style="margin-top:6px;">Số dư còn lại: <b>' + formatVND(result.balance) + '</b></div>';
+            }
+
+            setResultBox("success", successHtml);
+            if(confirmBtn){
+                confirmBtn.textContent = "✔️ Đã mua";
+            }
+        }else{
+            const errMsg = (result && (result.message || result.error))
+                || "Không thể hoàn tất giao dịch. Vui lòng kiểm tra số dư hoặc liên hệ Admin.";
+            setResultBox("error", "❌ " + escapeHtml(errMsg));
+            if(confirmBtn){
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = "🛒 Thử mua lại";
+            }
+        }
+    }catch(error){
+        console.error("Lỗi gọi API mua acc:", error);
+        setResultBox("error", "❌ Lỗi kết nối tới máy chủ ShopKarot. Vui lòng thử lại sau ít phút.");
+        if(confirmBtn){
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = "🛒 Thử mua lại";
+        }
+    }
 }
 
 const accModal = document.getElementById("accModal");
