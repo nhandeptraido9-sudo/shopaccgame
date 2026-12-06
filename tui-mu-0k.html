@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TÚI MÙ 0K - SHOPKAROT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f8;font-family:Arial,sans-serif;color:#182238}
+.wrap{max-width:720px;margin:24px auto;padding:0 16px}
+.box{background:#fff;border:2px solid #b6c5ff;border-radius:16px;padding:20px;box-shadow:0 4px 15px #00000010}
+h1{margin:0 0 8px;color:#5137df;font-size:24px}
+.badge{display:inline-block;padding:6px 12px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:bold;font-size:13px;margin-bottom:14px}
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,#1598f4,#5968dc);color:#fff;font-weight:bold;border:0;cursor:pointer;text-decoration:none;font-size:14px}
+.btn-back{background:#e2e8f0;color:#182238;margin-left:8px}
+.result{margin-top:16px;padding:14px;border-radius:12px;background:#f8fbff;border:1px solid #cbd5e1;display:none;white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="box">
+        <div class="badge" id="tierBadge">GÓI 0K (0 ₫)</div>
+        <h1>🎁 XÉ TÚI MÙ BLOX FRUITS 0K</h1>
+        <p id="tierDesc">Trang riêng dành cho gói Túi Mù 0K chuyển từ ShopKarot.</p>
+        <button type="button" class="btn" id="btnClaim0k">NHẬN TÚI MÙ 0K NGAY</button>
+        <a href="index.html" class="btn btn-back">← Quay lại trang chính</a>
+        <div class="result" id="resultBox"></div>
+    </div>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycby8ZMsAttaH50HIAVtC1rQawYrIaqg9ezU5hLinUnlYMiVwVlT-T77bcQ1NLy-9ViV28w/exec";
+const params = new URLSearchParams(window.location.search);
+const price = params.get("price") ?? "0";
+
+document.getElementById("tierBadge").textContent = "MỨC GIÁ: " + (price === "0" ? "0K (0 ₫)" : price);
+
+document.getElementById("btnClaim0k").addEventListener("click", async function () {
+    const resultBox = document.getElementById("resultBox");
+    resultBox.style.display = "block";
+    resultBox.textContent = "⏳ Đang xử lý gói giá " + price + "...";
+
+    // Thay endpoint/action dưới đây bằng action xử lý acc 0K thực tế trên Apps Script của bạn
+    try {
+        const res = await fetch(API_URL + "?action=getShopStatus");
+        const data = await res.json();
+        resultBox.textContent = "Đã kết nối backend (price=" + price + "). Trạng thái shop: " + (data.status || "active");
+    } catch (err) {
+        resultBox.textContent = "Chưa cấu hình action nhận acc 0K trên backend hoặc lỗi mạng.";
+    }
+});
+</script>
+</body>
+</html>
