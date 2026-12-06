@@ -3,362 +3,571 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TÚI MÙ ACC BLOX FRUIT 0K - CHỌN GÓI 1 - 8</title>
+<title>XÃ KHO MỖI NGÀY • 0 ₫ - TÚI MÙ ACC BLOX FRUIT 0K - SHOPKAROT</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#eef3f8;font-family:Arial,sans-serif;color:#182238}
 a{text-decoration:none}
 button,input{font-family:inherit}
 
+/* HEADER */
 .header{
-    display:flex;align-items:center;gap:14px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
     padding:16px 20px;background:#fff;
     border-bottom:3px solid #5137df;
     box-shadow:0 4px 16px #00000012;
 }
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
 .logo-icon{
-    width:56px;height:56px;flex-shrink:0;
+    width:68px;height:68px;flex-shrink:0;
     display:flex;align-items:center;justify-content:center;
-    border-radius:50%;color:#fff;font-size:18px;font-weight:900;
+    border-radius:50%;color:#fff;font-size:20px;font-weight:900;
     background:linear-gradient(135deg,#171717,#e21b23);
     border:3px solid #ffd34d;
+    box-shadow:0 4px 14px #e21b2340;
 }
 .logo-text h1{
-    margin:0;color:#171717;font-size:24px;
-    font-weight:900;font-style:italic;
+    margin:0;color:#171717;font-size:clamp(22px,4.5vw,34px);
+    font-weight:900;font-style:italic;letter-spacing:-1px;
 }
 .logo-text h1 span{color:#e21b23}
-.logo-text p{margin:3px 0 0;font-size:11px;font-weight:bold;color:#626b7b}
+.logo-text p{margin:4px 0 0;font-size:11px;font-weight:bold;color:#626b7b}
+.back-btn{
+    display:inline-block;padding:11px 16px;border-radius:10px;
+    background:#5137df;color:#fff;font-weight:bold;font-size:13px;
+    transition:.2s;
+}
+.back-btn:hover{filter:brightness(.92)}
 
-.top-alert{
-    max-width:780px;margin:18px auto 0;padding:0 16px;
-}
-.top-alert-box{
-    background:#fff7ed;border:2px solid #f97316;
-    border-radius:14px;padding:14px 16px;
-    color:#9a3412;font-size:14px;font-weight:bold;
-    line-height:1.55;box-shadow:0 4px 12px #0000000c;
+/* CONTAINER CHÍNH */
+.container{
+    max-width:860px;
+    margin:20px auto 36px;
+    padding:0 16px;
 }
 
-.wrap{max-width:780px;margin:16px auto 28px;padding:0 16px}
-.box{
-    background:#fff;border:2px solid #b6c5ff;
-    border-radius:16px;padding:22px;
-    box-shadow:0 4px 15px #00000010;
+/* BANNER */
+.hero{
+    padding:24px 20px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#10b981,#0284c7);
+    color:#fff;
+    text-align:center;
+    box-shadow:0 8px 24px #0284c72e;
+    margin-bottom:18px;
 }
-h1{margin:0 0 8px;color:#5137df;font-size:23px}
-.badge{
-    display:inline-block;padding:6px 12px;border-radius:999px;
-    background:#dcfce7;color:#166534;font-weight:bold;font-size:13px;
-    margin-bottom:14px;
+.hero-badge{
+    display:inline-block;
+    padding:5px 12px;
+    border-radius:999px;
+    background:#ffffff24;
+    border:1px solid #ffffff52;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:.3px;
+    margin-bottom:10px;
 }
-.info-card{
-    background:#f8fbff;border:1px solid #cbd5e1;
-    border-radius:12px;padding:14px 16px;margin-bottom:18px;
-    line-height:1.65;font-size:14px;color:#1e293b;
+.hero h2{
+    margin:0;
+    font-size:clamp(22px,4.5vw,30px);
+    line-height:1.25;
 }
-.info-card p{margin:5px 0}
-.info-title{font-weight:900;color:#4934d3;margin-bottom:6px!important;font-size:15px}
+.hero p{
+    margin:10px 0 0;
+    font-size:14px;
+    opacity:.97;
+    line-height:1.5;
+}
+
+/* KHUNG NỘI DUNG */
+.panel{
+    background:#fff;
+    border:2px solid #b6c5ff;
+    border-radius:18px;
+    padding:20px 18px;
+    box-shadow:0 6px 20px #0000000a;
+}
+
+.info-box{
+    background:#f8fbff;
+    border:1.5px solid #bfdbfe;
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:18px;
+}
+.info-title{
+    margin:0 0 8px;
+    font-size:16px;
+    font-weight:900;
+    color:#182238;
+}
+.info-sub{
+    margin:0 0 10px;
+    font-size:13px;
+    font-weight:bold;
+    color:#0f172a;
+}
+.info-list{
+    margin:0;
+    padding-left:20px;
+    font-size:14px;
+    line-height:1.65;
+    color:#1e293b;
+}
 .note-box{
-    margin-top:10px;padding:10px 12px;border-radius:10px;
-    background:#fffbeb;border:1px solid #fcd34d;color:#92400e;
-    font-size:13px;line-height:1.55;
+    margin-top:12px;
+    padding:10px 12px;
+    border-radius:10px;
+    background:#fffbeb;
+    border:1px solid #fcd34d;
+    font-size:13px;
+    line-height:1.5;
+    color:#92400e;
+    font-weight:bold;
 }
 
-.user-box{
-    margin-bottom:16px;
+/* FORM NHẬP TÊN TÀI KHOẢN */
+.form-group{
+    margin-bottom:18px;
 }
-.user-box label{
-    display:block;font-weight:bold;font-size:13px;
-    color:#182238;margin-bottom:6px;
+.form-group label{
+    display:block;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:7px;
+    color:#182238;
 }
-.user-input{
-    width:100%;padding:10px 12px;border-radius:10px;
-    border:1.5px solid #cbd5e1;font-size:14px;outline:none;
+.text-input{
+    width:100%;
+    padding:12px 14px;
+    border:2px solid #cbd5e1;
+    border-radius:11px;
+    font-size:14px;
+    color:#0f172a;
+    background:#fff;
+    outline:none;
+    transition:.18s;
 }
-.user-input:focus{border-color:#5137df}
+.text-input:focus{
+    border-color:#5137df;
+    box-shadow:0 0 0 3px #5137df1f;
+}
 
+/* DANH SÁCH GÓI 1 - 8 */
 .section-label{
-    font-weight:bold;font-size:15px;margin-bottom:10px;color:#182238;
+    font-size:14px;
+    font-weight:bold;
+    color:#182238;
+    margin:0 0 10px;
 }
-.pkg-grid{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:10px;margin-bottom:20px;
+.slot-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+    margin-bottom:18px;
 }
-.pkg-btn{
-    padding:12px 10px;border-radius:12px;
-    border:2px solid #cbd5e1;background:#f8fbff;
-    color:#182238;font-weight:bold;cursor:pointer;
-    text-align:center;transition:.18s;
+.slot-item{
+    border:2px solid #cbd5e1;
+    border-radius:13px;
+    padding:12px 8px;
+    background:#f8fafc;
+    cursor:pointer;
+    text-align:center;
+    transition:.18s;
 }
-.pkg-btn:hover{border-color:#5137df;transform:translateY(-1px)}
-.pkg-btn.active{
-    border-color:#5137df;background:#eef2ff;
-    color:#3730a3;box-shadow:0 0 0 3px #5137df22;
+.slot-item:hover{
+    border-color:#5137df;
+    background:#eef2ff;
+    transform:translateY(-2px);
 }
-.pkg-btn span{display:block;font-size:14px}
-.pkg-btn small{display:block;font-size:11px;color:#64748b;margin-top:3px}
-.pkg-btn.active small{color:#4338ca}
+.slot-item.active{
+    border-color:#10b981;
+    background:#ecfdf5;
+    box-shadow:0 0 0 2px #10b98133;
+}
+.slot-badge{
+    display:inline-block;
+    padding:3px 9px;
+    border-radius:999px;
+    background:#5137df;
+    color:#fff;
+    font-size:11px;
+    font-weight:bold;
+}
+.slot-item.active .slot-badge{
+    background:#059669;
+}
+.slot-title{
+    font-size:14px;
+    font-weight:900;
+    color:#182238;
+    margin:7px 0 3px;
+}
+.slot-note{
+    font-size:12px;
+    font-weight:bold;
+    color:#059669;
+    line-height:1.35;
+}
 
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn{
-    display:inline-block;padding:12px 18px;border-radius:10px;
-    background:linear-gradient(90deg,#1598f4,#5968dc);
-    color:#fff;font-weight:bold;border:0;cursor:pointer;font-size:14px;
+/* KẾT QUẢ API */
+.api-result{
+    display:none;
+    margin:0 0 16px;
+    padding:12px 14px;
+    border-radius:12px;
+    font-size:13px;
+    line-height:1.55;
+    word-break:break-word;
 }
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.btn-back{background:#e2e8f0;color:#182238}
+.api-result.success{background:#f0fdf4;border:1.5px solid #22c55e;color:#166534}
+.api-result.error{background:#fef2f2;border:1.5px solid #ef4444;color:#991b1b}
+.api-result.loading{background:#eff6ff;border:1.5px solid #3b82f6;color:#1e40af}
 
-.result{
-    margin-top:18px;padding:14px;border-radius:12px;
-    background:#f8fbff;border:1px solid #cbd5e1;
-    display:none;white-space:pre-line;line-height:1.6;
+.acc-credential{
+    margin-top:8px;
+    padding:10px;
+    border-radius:8px;
+    background:#fff;
+    border:1px dashed #16a34a;
+    font-family:monospace;
+    font-size:13px;
+    color:#0f172a;
+}
+
+/* NÚT HÀNH ĐỘNG */
+.actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+.btn-claim{
+    width:100%;
+    padding:14px 16px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(90deg,#10b981,#059669);
+    color:#fff;
+    font-size:15px;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 4px 14px #05966938;
+    transition:.2s;
+}
+.btn-claim:hover{filter:brightness(.95)}
+.btn-claim:disabled{opacity:.65;cursor:not-allowed}
+
+.btn-copy{
+    padding:8px 12px;
+    border:0;
+    border-radius:8px;
+    background:#5137df;
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.footer-link-wrap{
+    text-align:center;
+    margin-top:6px;
+}
+.back-home-link{
+    display:inline-block;
+    padding:10px 14px;
+    border-radius:10px;
+    color:#4934d3;
+    font-weight:bold;
     font-size:14px;
 }
-.result.success{background:#f0fdf4;border-color:#22c55e;color:#166534}
-.result.error{background:#fef2f2;border-color:#ef4444;color:#991b1b}
+.back-home-link:hover{
+    background:#eef2ff;
+}
 
-@media(max-width:600px){
-    .pkg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* MOBILE */
+@media(max-width:640px){
+    .slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+    .header{padding:12px}
+    .logo-icon{width:54px;height:54px;font-size:16px}
+    .panel{padding:16px 13px}
 }
 </style>
 </head>
+
 <body>
 
 <header class="header">
-    <div class="logo-icon">SK</div>
-    <div class="logo-text">
-        <h1>SHOP<span>KAROT</span></h1>
-        <p>XÃ KHO ACC BLOX FRUIT 0K • CHỌN GÓI 1 - 8</p>
+    <div class="brand">
+        <div class="logo-icon">SK</div>
+        <div class="logo-text">
+            <h1>SHOP<span>KAROT</span></h1>
+            <p>XÃ KHO MỖI NGÀY • 0 ₫ • TÚI MÙ ACC BLOX FRUIT 0K</p>
+        </div>
     </div>
+    <a class="back-btn" href="index.html">← Quay lại trang chính</a>
 </header>
 
-<div class="top-alert">
-    <div class="top-alert-box">
-        🌍 Lưu ý đầu trang: 70% là acc Roblox quốc tế và khi mua acc sẽ có vào được hoặc không được tùy theo vận xui.
-    </div>
-</div>
+<main class="container">
+    <section class="hero">
+        <div class="hero-badge">XÃ KHO MỖI NGÀY • 0 ₫</div>
+        <h2>🎁 TÚI MÙ ACC BLOX FRUIT 0K</h2>
+        <p>📌 Xã kho acc Blox Fruit ai cũng lấy được mỗi ngày</p>
+    </section>
 
-<div class="wrap">
-    <div class="box">
-        <div class="badge" id="tierBadge">XÃ KHO MỖI NGÀY • 0 ₫</div>
-        <h1>🎁 TÚI MÙ ACC BLOX FRUIT 0K</h1>
-
-        <div class="info-card">
-            <p class="info-title">📌 Xã kho acc Blox Fruit ai cũng lấy được mỗi ngày</p>
-            <p><b>Túi mù acc Blox Fruit 0K</b></p>
-            <p><b>Thông tin acc:</b></p>
-            <p>• <b>LV:</b> trên 750</p>
-            <p>• <b>Item:</b> ngẫu nhiên</p>
+    <section class="panel">
+        <div class="info-box">
+            <h3 class="info-title">Túi mù acc Blox Fruit 0K</h3>
+            <div class="info-sub">Thông tin acc:</div>
+            <ul class="info-list">
+                <li>LV: trên 750</li>
+                <li>Item: ngẫu nhiên</li>
+            </ul>
             <div class="note-box">
-                ⚠️ <b>Lưu ý:</b> Tùy vào nhân phẩm các bạn. Tùy acc không giống mô tả xin các bạn thông cảm.
+                ⚠️ Lưu ý: Tùy vào nhân phẩm các bạn. Tùy acc không giống mô tả xin các bạn thông cảm.
             </div>
         </div>
 
-        <div class="user-box">
-            <label for="customerUsername">Tên tài khoản nhận acc (nếu có):</label>
+        <div class="form-group">
+            <label for="receiverUsername">Tên tài khoản nhận acc (nếu có):</label>
             <input
-                id="customerUsername"
-                class="user-input"
+                id="receiverUsername"
+                class="text-input"
                 type="text"
-                placeholder="Nhập tên tài khoản ShopKarot hoặc để trống...">
+                placeholder="Nhập tên tài khoản ShopKarot hoặc để trống..."
+                autocomplete="username"
+            >
         </div>
 
         <div class="section-label">Chọn gói acc 0K (1 – 8):</div>
-        <div class="pkg-grid" id="pkgGrid"></div>
+        <div id="slotGrid" class="slot-grid"></div>
+
+        <div id="apiResultBox" class="api-result"></div>
 
         <div class="actions">
-            <button type="button" class="btn" id="btnClaim0k">🎁 NHẬN GÓI 1 (0K)</button>
-            <a href="index.html" class="btn btn-back">← Quay lại trang chính</a>
+            <button type="button" id="claimBtn" class="btn-claim" onclick="claimBlindBag()">🎁 NHẬN GÓI 1 (0K)</button>
+            <div class="footer-link-wrap">
+                <a class="back-home-link" href="index.html">← Quay lại trang chính</a>
+            </div>
         </div>
-
-        <div class="result" id="resultBox"></div>
-    </div>
-</div>
+    </section>
+</main>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycby8ZMsAttaH50HIAVtC1rQawYrIaqg9ezU5hLinUnlYMiVwVlT-T77bcQ1NLy-9ViV28w/exec";
 
-const params = new URLSearchParams(window.location.search);
-const rawPrice = (params.get("price") ?? "0").trim();
-const isZeroPrice = rawPrice === "0" || rawPrice.toUpperCase() === "0K" || Number(rawPrice) === 0;
+const slotGrid = document.getElementById("slotGrid");
+const receiverInput = document.getElementById("receiverUsername");
+const claimBtn = document.getElementById("claimBtn");
 
-const tierBadge = document.getElementById("tierBadge");
-const pkgGrid = document.getElementById("pkgGrid");
-const btnClaim0k = document.getElementById("btnClaim0k");
-const resultBox = document.getElementById("resultBox");
-const customerInput = document.getElementById("customerUsername");
+let selectedSlot = 1;
+let lastAccountText = "";
 
-const savedUser =
-    localStorage.getItem("shopkarot_username") ||
-    localStorage.getItem("username") ||
-    "";
-if (savedUser && customerInput) {
-    customerInput.value = savedUser;
-}
+function extractUsernameFromValue(raw){
+    if(!raw) return "";
+    const trimmed = String(raw).trim();
+    if(!trimmed) return "";
 
-let selectedPackage = 1;
-
-if (!isZeroPrice) {
-    tierBadge.textContent = "MỨC GIÁ: " + rawPrice;
-}
-
-function updateClaimButtonText() {
-    btnClaim0k.textContent = "🎁 NHẬN GÓI " + selectedPackage + " (0K)";
-}
-
-for (let i = 1; i <= 8; i++) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "pkg-btn" + (i === selectedPackage ? " active" : "");
-    btn.dataset.pkg = String(i);
-    btn.innerHTML = "<span>Gói " + i + "</span><small>LV &gt; 750 • 0K</small>";
-
-    btn.addEventListener("click", function () {
-        selectedPackage = i;
-        pkgGrid.querySelectorAll(".pkg-btn").forEach(function (el) {
-            el.classList.toggle("active", Number(el.dataset.pkg) === selectedPackage);
-        });
-        updateClaimButtonText();
-    });
-
-    pkgGrid.appendChild(btn);
-}
-
-updateClaimButtonText();
-
-function showResult(text, type) {
-    resultBox.className = "result " + (type || "");
-    resultBox.style.display = "block";
-    resultBox.textContent = text;
-}
-
-function extractAccountInfo(result, fallbackPkg) {
-    if (!result || typeof result !== "object") return null;
-    const dataObj = (result.data && typeof result.data === "object") ? result.data : {};
-
-    let username =
-        dataObj.username || dataObj.accountName || dataObj.account || dataObj.user ||
-        result.username || result.accountName || result.account || result.user || "";
-
-    let password =
-        dataObj.password || dataObj.accountPass || dataObj.pass ||
-        result.password || result.accountPass || result.pass || "";
-
-    const rawAccountData = String(dataObj.accountData || result.accountData || "").trim();
-    if ((!username || !password) && rawAccountData) {
-        if (rawAccountData.includes("|")) {
-            const parts = rawAccountData.split("|");
-            username = username || String(parts[0] || "").trim();
-            password = password || parts.slice(1).join("|").trim();
-        } else if (rawAccountData.includes(":")) {
-            const idx = rawAccountData.indexOf(":");
-            username = username || rawAccountData.slice(0, idx).trim();
-            password = password || rawAccountData.slice(idx + 1).trim();
-        } else {
-            username = username || rawAccountData;
+    if(trimmed.startsWith("{")){
+        try{
+            const parsed = JSON.parse(trimmed);
+            if(parsed && typeof parsed === "object"){
+                return String(
+                    parsed.username
+                    || parsed.user
+                    || parsed.account
+                    || parsed.name
+                    || ""
+                ).trim();
+            }
+        }catch(_err){
+            return "";
         }
     }
-
-    if (!username && !password && !rawAccountData) return null;
-
-    return {
-        id: dataObj.id || dataObj.accId || result.id || result.accId || result.orderId || ("0K-G" + fallbackPkg),
-        username: String(username || "").trim(),
-        password: String(password || "").trim(),
-        rawAccountData: rawAccountData,
-        packageLabel: String(dataObj.package || dataObj.packageNumber || result.package || result.packageNumber || ("Gói " + fallbackPkg)).trim()
-    };
+    return trimmed;
 }
 
-async function callClaim0kGet(username, pkgNum) {
-    const url =
-        API_URL +
-        "?action=claim0k" +
-        "&price=" + encodeURIComponent(rawPrice || "0") +
-        "&package=" + encodeURIComponent("Gói " + pkgNum) +
-        "&packageNumber=" + encodeURIComponent(String(pkgNum)) +
-        "&game=blox-fruit" +
-        "&username=" + encodeURIComponent(username);
+function getStoredUsername(){
+    const keys = [
+        "loggedInUser",
+        "currentUser",
+        "shop_username",
+        "shop_user",
+        "username",
+        "user",
+        "account"
+    ];
 
-    const res = await fetch(url);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return await res.json();
+    for(let i = 0; i < keys.length; i++){
+        const k = keys[i];
+        const fromLocal = extractUsernameFromValue(localStorage.getItem(k));
+        if(fromLocal) return fromLocal;
+
+        const fromSession = extractUsernameFromValue(sessionStorage.getItem(k));
+        if(fromSession) return fromSession;
+    }
+    return "";
 }
 
-async function callBuyAccPost(username, pkgNum) {
-    const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-            action: "buyAcc",
-            username: username,
-            price: 0,
-            tier: "0K",
-            package: "Gói " + pkgNum,
-            packageNumber: "Gói " + pkgNum,
-            game: "blox-fruit"
-        })
+function setResultBox(type, htmlContent){
+    const box = document.getElementById("apiResultBox");
+    if(!box) return;
+    box.className = "api-result " + type;
+    box.innerHTML = htmlContent;
+    box.style.display = "block";
+}
+
+function resetResultBox(){
+    const box = document.getElementById("apiResultBox");
+    if(!box) return;
+    box.style.display = "none";
+    box.innerHTML = "";
+}
+
+function escapeHtml(str){
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function selectSlot(slotNumber){
+    const safeSlot = Math.min(8, Math.max(1, Number(slotNumber) || 1));
+    selectedSlot = safeSlot;
+
+    document.querySelectorAll(".slot-item").forEach(function(el){
+        el.classList.toggle("active", Number(el.getAttribute("data-slot")) === safeSlot);
     });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return await res.json();
+
+    if(claimBtn){
+        claimBtn.disabled = false;
+        claimBtn.textContent = "🎁 NHẬN GÓI " + safeSlot + " (0K)";
+    }
+    resetResultBox();
 }
 
-btnClaim0k.addEventListener("click", async function () {
-    if (!isZeroPrice) {
-        showResult("⚠️ Trang này chỉ áp dụng cho gói 0K (price=0).", "error");
-        return;
+function renderSlots(){
+    if(!slotGrid) return;
+    slotGrid.innerHTML = "";
+
+    for(let i = 1; i <= 8; i++){
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-item";
+        btn.setAttribute("data-slot", String(i));
+        btn.innerHTML =
+            '<span class="slot-badge">Gói ' + i + '</span>' +
+            '<div class="slot-title">Gói ' + i + '</div>' +
+            '<div class="slot-note">LV &gt; 750 • 0K</div>';
+
+        btn.addEventListener("click", function(){
+            selectSlot(i);
+        });
+
+        slotGrid.appendChild(btn);
+    }
+}
+
+function copyAccountInfo(){
+    if(!lastAccountText) return;
+    navigator.clipboard.writeText(lastAccountText).then(function(){
+        alert("Đã sao chép thông tin tài khoản!");
+    }).catch(function(){
+        alert("Không thể tự động sao chép, vui lòng bôi đen để copy thủ công.");
+    });
+}
+
+async function claimBlindBag(){
+    const inputUsername = receiverInput ? receiverInput.value.trim() : "";
+    const username = inputUsername || getStoredUsername() || "";
+    const packageCode = "BF-0K-G" + selectedSlot;
+    const packageName = "Túi mù acc Blox Fruit 0K - Gói " + selectedSlot;
+
+    if(claimBtn){
+        claimBtn.disabled = true;
+        claimBtn.textContent = "⏳ Đang nhận Gói " + selectedSlot + " (0K)...";
     }
 
-    const enteredUser = (customerInput && customerInput.value ? customerInput.value : "").trim();
-    const effectiveUser = enteredUser || "Khach0K";
+    setResultBox(
+        "loading",
+        "⏳ Đang lấy <b>" + escapeHtml(packageName) + "</b>" +
+        (username ? " cho tài khoản <b>" + escapeHtml(username) + "</b>" : "") + "..."
+    );
 
-    btnClaim0k.disabled = true;
-    showResult("⏳ Đang nhận Túi mù acc Blox Fruit 0K - Gói " + selectedPackage + "...", "");
+    try{
+        const payload = {
+            action: "getAccount",
+            game: "blox-fruit",
+            mode: "daily-free",
+            tier: "0K",
+            package: String(selectedSlot),
+            packageNumber: String(selectedSlot),
+            code: packageCode,
+            packageName: packageName,
+            price: 0,
+            username: username
+        };
 
-    try {
-        let result = await callClaim0kGet(effectiveUser, selectedPackage);
-        let acc = (result && result.ok) ? extractAccountInfo(result, selectedPackage) : null;
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+        });
 
-        // Nếu backend bản cũ trả về thông báo mặc định hoặc không có acc qua claim0k, thử gọi buyAcc
-        if (!acc && (!result || !result.ok || result.message === "SHOPKAROT API đang hoạt động")) {
-            const fallbackResult = await callBuyAccPost(effectiveUser, selectedPackage);
-            if (fallbackResult && fallbackResult.ok) {
-                const fallbackAcc = extractAccountInfo(fallbackResult, selectedPackage);
-                if (fallbackAcc) {
-                    result = fallbackResult;
-                    acc = fallbackAcc;
-                }
-            } else if (fallbackResult && fallbackResult.message) {
-                result = fallbackResult;
+        if(!response.ok){
+            throw new Error("HTTP " + response.status);
+        }
+
+        const result = await response.json();
+
+        if(result && result.ok){
+            const accInfo = result.account
+                || (result.accountName && result.accountPass ? ("TK: " + result.accountName + " | MK: " + result.accountPass) : "")
+                || (result.user && result.pass ? ("TK: " + result.user + " | MK: " + result.pass) : "")
+                || result.data
+                || "";
+
+            lastAccountText = accInfo;
+
+            let html = "✅ <b>Nhận thành công Gói " + selectedSlot + " (0K)!</b> " + escapeHtml(result.message || "Chúc bạn nhân phẩm cao!");
+            if(accInfo){
+                html += '<div class="acc-credential">' + escapeHtml(accInfo) + '</div>'
+                    + '<div style="margin-top:8px;"><button type="button" class="btn-copy" onclick="copyAccountInfo()">📋 Sao chép thông tin acc</button></div>';
+            }
+            setResultBox("success", html);
+            if(claimBtn){
+                claimBtn.textContent = "✔️ ĐÃ NHẬN GÓI " + selectedSlot + " (0K)";
+            }
+        }else{
+            const errMsg = (result && (result.message || result.error))
+                || "Hiện chưa thể nhận gói này, vui lòng thử lại sau.";
+            setResultBox("error", "❌ " + escapeHtml(errMsg));
+            if(claimBtn){
+                claimBtn.disabled = false;
+                claimBtn.textContent = "🎁 NHẬN GÓI " + selectedSlot + " (0K)";
             }
         }
-
-        if (result && result.ok && acc) {
-            const accLines = (acc.username || acc.password)
-                ? ("Tài khoản: " + acc.username + "\nMật khẩu: " + acc.password)
-                : ("Thông tin acc: " + acc.rawAccountData);
-
-            showResult(
-                "🎉 " + (result.message || "Nhận túi mù acc Blox Fruit 0K thành công!") + "\n" +
-                "Gói đã chọn: " + acc.packageLabel + "\n" +
-                "Mã acc: " + acc.id + "\n" +
-                accLines + "\n\n" +
-                "🌍 Lưu ý: 70% acc quốc tế, vào được hay không tùy vận xui. Tùy acc không giống mô tả mong bạn thông cảm.",
-                "success"
-            );
-        } else {
-            showResult(
-                "⚠️ " + ((result && result.message) ? result.message : ("Gói " + selectedPackage + " hiện không có acc 0K khả dụng trên Sheet1.")),
-                "error"
-            );
+    }catch(err){
+        console.error("Lỗi nhận túi mù:", err);
+        setResultBox("error", "❌ Lỗi kết nối máy chủ ShopKarot. Vui lòng thử lại sau.");
+        if(claimBtn){
+            claimBtn.disabled = false;
+            claimBtn.textContent = "🎁 NHẬN GÓI " + selectedSlot + " (0K)";
         }
-    } catch (err) {
-        console.error(err);
-        showResult("❌ Lỗi kết nối tới Google Apps Script: " + err.message, "error");
-    } finally {
-        btnClaim0k.disabled = false;
     }
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+    const savedUser = getStoredUsername();
+    if(savedUser && receiverInput && !receiverInput.value){
+        receiverInput.value = savedUser;
+    }
+    renderSlots();
+    selectSlot(1);
 });
 </script>
 
