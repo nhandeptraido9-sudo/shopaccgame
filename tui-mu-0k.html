@@ -65,6 +65,19 @@ h1{margin:0 0 8px;color:#5137df;font-size:23px}
     font-size:13px;line-height:1.55;
 }
 
+.user-box{
+    margin-bottom:16px;
+}
+.user-box label{
+    display:block;font-weight:bold;font-size:13px;
+    color:#182238;margin-bottom:6px;
+}
+.user-input{
+    width:100%;padding:10px 12px;border-radius:10px;
+    border:1.5px solid #cbd5e1;font-size:14px;outline:none;
+}
+.user-input:focus{border-color:#5137df}
+
 .section-label{
     font-weight:bold;font-size:15px;margin-bottom:10px;color:#182238;
 }
@@ -142,6 +155,15 @@ h1{margin:0 0 8px;color:#5137df;font-size:23px}
             </div>
         </div>
 
+        <div class="user-box">
+            <label for="customerUsername">Tên tài khoản nhận acc (nếu có):</label>
+            <input
+                id="customerUsername"
+                class="user-input"
+                type="text"
+                placeholder="Nhập tên tài khoản ShopKarot hoặc để trống...">
+        </div>
+
         <div class="section-label">Chọn gói acc 0K (1 – 8):</div>
         <div class="pkg-grid" id="pkgGrid"></div>
 
@@ -165,6 +187,15 @@ const tierBadge = document.getElementById("tierBadge");
 const pkgGrid = document.getElementById("pkgGrid");
 const btnClaim0k = document.getElementById("btnClaim0k");
 const resultBox = document.getElementById("resultBox");
+const customerInput = document.getElementById("customerUsername");
+
+const savedUser =
+    localStorage.getItem("shopkarot_username") ||
+    localStorage.getItem("username") ||
+    "";
+if (savedUser && customerInput) {
+    customerInput.value = savedUser;
+}
 
 let selectedPackage = 1;
 
@@ -202,54 +233,130 @@ function showResult(text, type) {
     resultBox.textContent = text;
 }
 
+function extractAccountInfo(result, fallbackPkg) {
+    if (!result || typeof result !== "object") return null;
+    const dataObj = (result.data && typeof result.data === "object") ? result.data : {};
+
+    let username =
+        dataObj.username || dataObj.accountName || dataObj.account || dataObj.user ||
+        result.username || result.accountName || result.account || result.user || "";
+
+    let password =
+        dataObj.password || dataObj.accountPass || dataObj.pass ||
+        result.password || result.accountPass || result.pass || "";
+
+    const rawAccountData = String(dataObj.accountData || result.accountData || "").trim();
+    if ((!username || !password) && rawAccountData) {
+        if (rawAccountData.includes("|")) {
+            const parts = rawAccountData.split("|");
+            username = username || String(parts[0] || "").trim();
+            password = password || parts.slice(1).join("|").trim();
+        } else if (rawAccountData.includes(":")) {
+            const idx = rawAccountData.indexOf(":");
+            username = username || rawAccountData.slice(0, idx).trim();
+            password = password || rawAccountData.slice(idx + 1).trim();
+        } else {
+            username = username || rawAccountData;
+        }
+    }
+
+    if (!username && !password && !rawAccountData) return null;
+
+    return {
+        id: dataObj.id || dataObj.accId || result.id || result.accId || result.orderId || ("0K-G" + fallbackPkg),
+        username: String(username || "").trim(),
+        password: String(password || "").trim(),
+        rawAccountData: rawAccountData,
+        packageLabel: String(dataObj.package || dataObj.packageNumber || result.package || result.packageNumber || ("Gói " + fallbackPkg)).trim()
+    };
+}
+
+async function callClaim0kGet(username, pkgNum) {
+    const url =
+        API_URL +
+        "?action=claim0k" +
+        "&price=" + encodeURIComponent(rawPrice || "0") +
+        "&package=" + encodeURIComponent("Gói " + pkgNum) +
+        "&packageNumber=" + encodeURIComponent(String(pkgNum)) +
+        "&game=blox-fruit" +
+        "&username=" + encodeURIComponent(username);
+
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+}
+
+async function callBuyAccPost(username, pkgNum) {
+    const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+            action: "buyAcc",
+            username: username,
+            price: 0,
+            tier: "0K",
+            package: "Gói " + pkgNum,
+            packageNumber: "Gói " + pkgNum,
+            game: "blox-fruit"
+        })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+}
+
 btnClaim0k.addEventListener("click", async function () {
     if (!isZeroPrice) {
         showResult("⚠️ Trang này chỉ áp dụng cho gói 0K (price=0).", "error");
         return;
     }
 
+    const enteredUser = (customerInput && customerInput.value ? customerInput.value : "").trim();
+    const effectiveUser = enteredUser || "Khach0K";
+
     btnClaim0k.disabled = true;
     showResult("⏳ Đang nhận Túi mù acc Blox Fruit 0K - Gói " + selectedPackage + "...", "");
 
     try {
-        const url =
-            API_URL +
-            "?action=claim0k&price=" + encodeURIComponent(rawPrice || "0") +
-            "&package=" + encodeURIComponent(String(selectedPackage));
+        let result = await callClaim0kGet(effectiveUser, selectedPackage);
+        let acc = (result && result.ok) ? extractAccountInfo(result, selectedPackage) : null;
 
-        const res = await fetch(url);
-        if (!res.ok) {
-            throw new Error("HTTP " + res.status);
+        // Nếu backend bản cũ trả về thông báo mặc định hoặc không có acc qua claim0k, thử gọi buyAcc
+        if (!acc && (!result || !result.ok || result.message === "SHOPKAROT API đang hoạt động")) {
+            const fallbackResult = await callBuyAccPost(effectiveUser, selectedPackage);
+            if (fallbackResult && fallbackResult.ok) {
+                const fallbackAcc = extractAccountInfo(fallbackResult, selectedPackage);
+                if (fallbackAcc) {
+                    result = fallbackResult;
+                    acc = fallbackAcc;
+                }
+            } else if (fallbackResult && fallbackResult.message) {
+                result = fallbackResult;
+            }
         }
 
-        const result = await res.json();
-
-        if (result && result.ok && result.data) {
-            const accId = result.data.id || ("0K-G" + selectedPackage);
-            const username = result.data.username || "";
-            const password = result.data.password || "";
-            const pkgLabel = result.data.package || ("Gói " + selectedPackage);
+        if (result && result.ok && acc) {
+            const accLines = (acc.username || acc.password)
+                ? ("Tài khoản: " + acc.username + "\nMật khẩu: " + acc.password)
+                : ("Thông tin acc: " + acc.rawAccountData);
 
             showResult(
                 "🎉 " + (result.message || "Nhận túi mù acc Blox Fruit 0K thành công!") + "\n" +
-                "Gói đã chọn: " + pkgLabel + "\n" +
-                "Mã acc: " + accId + "\n" +
-                "Tài khoản: " + username + "\n" +
-                "Mật khẩu: " + password + "\n\n" +
+                "Gói đã chọn: " + acc.packageLabel + "\n" +
+                "Mã acc: " + acc.id + "\n" +
+                accLines + "\n\n" +
                 "🌍 Lưu ý: 70% acc quốc tế, vào được hay không tùy vận xui. Tùy acc không giống mô tả mong bạn thông cảm.",
                 "success"
             );
-            btnClaim0k.disabled = false;
         } else {
             showResult(
-                "⚠️ " + (result && result.message ? result.message : "Gói " + selectedPackage + " hiện không có acc 0K khả dụng."),
+                "⚠️ " + ((result && result.message) ? result.message : ("Gói " + selectedPackage + " hiện không có acc 0K khả dụng trên Sheet1.")),
                 "error"
             );
-            btnClaim0k.disabled = false;
         }
     } catch (err) {
         console.error(err);
-        showResult("❌ Lỗi kết nối tới Google Apps Script.", "error");
+        showResult("❌ Lỗi kết nối tới Google Apps Script: " + err.message, "error");
+    } finally {
         btnClaim0k.disabled = false;
     }
 });
