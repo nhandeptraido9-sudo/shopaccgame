@@ -90,6 +90,30 @@ button,input{font-family:inherit}
 .notice-btn:hover{filter:brightness(.93);transform:translateY(-2px)}
 .thank{text-align:center;font-weight:bold;margin-top:16px!important}
 
+/* CSS PHẦN GIỚI THIỆU SHOPKAROT */
+.karot-intro-badge{
+    display:inline-block;margin:10px 0 14px;padding:8px 16px;
+    background:#fff8e6;border:1px solid #f4c95d;border-radius:50px;
+    color:#a16207;font-weight:bold;font-size:14px;
+}
+.karot-intro-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:10px;margin:12px 0 16px;
+}
+.karot-intro-item{
+    background:#f8fbff;border:1px solid #d9e2ff;border-radius:12px;
+    padding:12px 14px;display:flex;align-items:center;gap:10px;
+    font-size:14px;color:#182238;font-weight:bold;transition:.2s;
+}
+.karot-intro-item:hover{
+    background:#eef3ff;border-color:#7258ff;transform:translateY(-2px);
+}
+.karot-intro-thank{
+    text-align:center;padding:12px;margin-top:10px;
+    background:#fef2f2;border:1px solid #fecaca;border-radius:12px;
+    color:#b91c1c;font-weight:bold;font-size:14px;
+}
+
 /* NẠP TIỀN */
 .deposit-section{
     margin:0 16px 18px;padding:0;
@@ -177,20 +201,21 @@ button,input{font-family:inherit}
 }
 .customer-btn:hover{transform:translateY(-3px)}
 
-/* POPUP */
+/* POPUP NẰM NGANG */
 .shop-notice-overlay{
     display:none;position:fixed;inset:0;background:#0009;
     z-index:999999;align-items:center;justify-content:center;
     padding:15px;backdrop-filter:blur(3px);
 }
 .shop-notice-box{
-    width:100%;max-width:430px;background:#fff;border-radius:18px;
-    padding:28px 22px;text-align:center;position:relative;
+    width:100%;max-width:680px;background:#fff;border-radius:18px;
+    padding:24px 28px;position:relative;
+    display:flex;align-items:center;gap:22px;text-align:left;
     box-shadow:0 15px 50px #0000004d;border:2px solid #b6c5ff;
     animation:shopNoticeShow .25s ease;
 }
 @keyframes shopNoticeShow{
-    from{opacity:0;transform:scale(.8)}
+    from{opacity:0;transform:scale(.9)}
     to{opacity:1;transform:scale(1)}
 }
 .shop-notice-close{
@@ -199,16 +224,21 @@ button,input{font-family:inherit}
 }
 .shop-notice-close:hover{color:#e21b23}
 .shop-notice-icon{
-    width:65px;height:65px;margin:0 auto 15px;border-radius:50%;
+    width:82px;height:82px;flex-shrink:0;border-radius:50%;
     background:#eaf3ff;display:flex;align-items:center;
-    justify-content:center;font-size:31px;
+    justify-content:center;font-size:38px;
 }
-.shop-notice-box h2{margin:5px 0 12px;color:#5137df;font-size:22px}
-.shop-notice-box p{color:#667085;line-height:1.6;margin:9px 0}
-.shop-notice-box p b{color:#182238}
-.shop-notice-buttons{display:flex;gap:10px;margin-top:22px}
+.shop-notice-content{flex:1;min-width:0}
+.shop-notice-content h2{margin:0 0 8px;color:#5137df;font-size:21px;padding-right:20px}
+.shop-notice-content p{color:#667085;line-height:1.55;margin:6px 0;font-size:14px}
+.shop-notice-content p b{color:#182238}
+.shop-notice-note{
+    background:#fff8e6;border:1px solid #f4c95d;border-radius:10px;
+    padding:9px 12px;color:#92400e;font-size:13px;margin:10px 0 0;
+}
+.shop-notice-buttons{display:flex;gap:10px;margin-top:14px}
 .shop-notice-buttons button,.shop-notice-buttons a{
-    flex:1;padding:12px;border-radius:9px;font-weight:bold;
+    padding:10px 20px;border-radius:9px;font-weight:bold;
     text-decoration:none;cursor:pointer;font-size:14px;border:0;
 }
 .shop-stay{background:#f1f3f5;color:#333;border:1px solid #ddd!important}
@@ -220,6 +250,15 @@ button,input{font-family:inherit}
 @media(max-width:850px){
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .pic{min-height:155px}
+}
+@media(max-width:550px){
+    .shop-notice-box{
+        flex-direction:column;text-align:center;
+        padding:24px 18px;gap:12px;
+    }
+    .shop-notice-content h2{padding-right:0}
+    .shop-notice-buttons{justify-content:center}
+    .shop-notice-buttons button,.shop-notice-buttons a{flex:1}
 }
 @media(max-width:500px){
     .header{padding:13px 12px;gap:10px}
@@ -249,6 +288,7 @@ button,input{font-family:inherit}
     .rank-name{font-size:13px}
     .rank-money{font-size:12px}
     .deposit-actions{grid-template-columns:1fr}
+    .karot-intro-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -309,12 +349,26 @@ button,input{font-family:inherit}
 
 <!-- THÔNG TIN SHOPKAROT -->
 <aside class="notice">
-    <h2>📣 Thông tin ShopKarot</h2>
-    <p>🏪 <b>SHOPKAROT</b> là shop cung cấp <b>nick Roblox và dịch vụ Blox Fruits.</b></p>
-    <p>🎮 Bạn có thể lựa chọn các sản phẩm phù hợp với nhu cầu của mình tại ShopKarot.</p>
-    <p>⚡ Sau khi đơn hàng được thanh toán thành công, hệ thống sẽ xử lý đơn hàng và cung cấp thông tin tài khoản theo sản phẩm.</p>
-    <p>🛡️ Sản phẩm được hỗ trợ theo <b>chính sách của từng sản phẩm.</b></p>
-    <p>💬 Nếu gặp vấn đề trong quá trình mua hàng hoặc nhận tài khoản, vui lòng liên hệ <b>Admin ShopKarot</b> để được hỗ trợ.</p>
+    <h2>🎉 SHOPKAROT</h2>
+    <p>
+        Chào mừng bạn đến với <b>ShopKarot</b> – website chuyên cung cấp acc game Roblox uy tín, giá hợp lý và hỗ trợ nhanh chóng.
+    </p>
+
+    <div class="karot-intro-badge">
+        ⭐ Với chúng tôi, UY TÍN LÀ SỐ 1.
+    </div>
+
+    <div class="karot-intro-grid">
+        <div class="karot-intro-item"><span>🎮</span> Chuyên bán acc Roblox đa dạng</div>
+        <div class="karot-intro-item"><span>🎁</span> Các sản phẩm và túi mù Roblox hấp dẫn</div>
+        <div class="karot-intro-item"><span>⚡</span> Mua hàng nhanh chóng – tự động</div>
+        <div class="karot-intro-item"><span>🔒</span> Ưu tiên an toàn và uy tín cho khách hàng</div>
+        <div class="karot-intro-item"><span>💬</span> Hỗ trợ khách hàng khi gặp vấn đề</div>
+    </div>
+
+    <div class="karot-intro-thank">
+        ❤️ Cảm ơn quý khách đã tin tưởng và ủng hộ ShopKarot
+    </div>
 
     <h3 style="margin:18px 0 8px;color:#5137df;">🕐 Thời gian hoạt động</h3>
     <p>5h chiều – 9:15h tối.</p>
@@ -408,36 +462,26 @@ button,input{font-family:inherit}
 <!-- NÚT KHÁCH HÀNG -->
 <a href="khach-hang.html" class="customer-btn">👤 Khách hàng</a>
 
-<!-- POPUP SHOP MỚI -->
+<!-- POPUP CHÀO MỪNG SHOPKAROT NẰM NGANG -->
 <div id="shopNotice" class="shop-notice-overlay">
     <div class="shop-notice-box">
         <button class="shop-notice-close" onclick="closeShopNotice()" aria-label="Đóng">×</button>
         <div class="shop-notice-icon">🎉</div>
-        <h2>SHOPKAROT</h2>
-        <p>
-            Chào mừng bạn đến với <b>ShopKarot</b> – website chuyên cung cấp acc game Roblox uy tín, giá hợp lý và hỗ trợ nhanh chóng.
-        </p>
-        <p>
-            ⭐ <b>Với chúng tôi, UY TÍN LÀ SỐ 1.</b>
-        </p>
-        <div class="karot-intro-grid" style="text-align:left;margin:12px 0;">
-            <div class="karot-intro-item"><span>🎮</span> Chuyên bán acc Roblox đa dạng</div>
-            <div class="karot-intro-item"><span>🎁</span> Các sản phẩm và túi mù Roblox hấp dẫn</div>
-            <div class="karot-intro-item"><span>⚡</span> Mua hàng nhanh chóng – tự động</div>
-            <div class="karot-intro-item"><span>🔒</span> Ưu tiên an toàn và uy tín cho khách hàng</div>
-            <div class="karot-intro-item"><span>💬</span> Hỗ trợ khách hàng khi gặp vấn đề</div>
-        </div>
-        <p>
-            ⚠️ <b>Lưu ý:</b> Nếu gặp vấn đề trong quá trình giao dịch, vui lòng liên hệ Admin để được hỗ trợ. Quý khách vui lòng sử dụng <b>Shop cũ</b> để thuận tiện giao dịch.
-        </p>
-        <p class="karot-intro-thank" style="margin-top:10px;">
-            ❤️ Cảm ơn quý khách đã tin tưởng và ủng hộ ShopKarot
-        </p>
-        <div class="shop-notice-buttons">
-            <button type="button" class="shop-stay" onclick="closeShopNotice()">👉 Đóng thông báo</button>
+        <div class="shop-notice-content">
+            <h2>CHÀO MỪNG ĐẾN VỚI SHOPKAROT</h2>
+            <p>
+                Website chuyên cung cấp <b>acc game Roblox</b> uy tín, giá hợp lý và hỗ trợ nhanh chóng.
+            </p>
+            <div class="shop-notice-note">
+                ⭐ <b>Với chúng tôi, UY TÍN LÀ SỐ 1.</b> Nếu gặp sự cố khi giao dịch, vui lòng liên hệ Admin để được hỗ trợ. Quý khách tiếp tục sử dụng <b>Shop cũ</b> để giao dịch thuận tiện.
+            </div>
+            <div class="shop-notice-buttons">
+                <button type="button" class="shop-new" onclick="closeShopNotice()">✅ Đã hiểu & Đóng</button>
+            </div>
         </div>
     </div>
 </div>
+
 <script>
 /* API APPS SCRIPT */
 const API_URL = "https://script.google.com/macros/s/AKfycby8ZMsAttaH50HIAVtC1rQawYrIaqg9ezU5hLinUnlYMiVwVlT-T77bcQ1NLy-9ViV28w/exec";
