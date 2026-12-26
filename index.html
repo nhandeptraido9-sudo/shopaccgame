@@ -208,14 +208,15 @@ button,input{font-family:inherit}
     padding:15px;backdrop-filter:blur(3px);
 }
 .shop-notice-box{
-    width:100%;max-width:680px;background:#fff;border-radius:18px;
+    width:100%;max-width:760px;background:#fff;border-radius:18px;
     padding:24px 28px;position:relative;
-    display:flex;align-items:center;gap:22px;text-align:left;
+    display:flex;align-items:flex-start;gap:20px;text-align:left;
     box-shadow:0 15px 50px #0000004d;border:2px solid #b6c5ff;
     animation:shopNoticeShow .25s ease;
+    max-height:92vh;overflow-y:auto;
 }
 @keyframes shopNoticeShow{
-    from{opacity:0;transform:scale(.9)}
+    from{opacity:0;transform:scale(.92)}
     to{opacity:1;transform:scale(1)}
 }
 .shop-notice-close{
@@ -224,41 +225,54 @@ button,input{font-family:inherit}
 }
 .shop-notice-close:hover{color:#e21b23}
 .shop-notice-icon{
-    width:82px;height:82px;flex-shrink:0;border-radius:50%;
+    width:72px;height:72px;flex-shrink:0;border-radius:50%;
     background:#eaf3ff;display:flex;align-items:center;
-    justify-content:center;font-size:38px;
+    justify-content:center;font-size:34px;margin-top:4px;
 }
 .shop-notice-content{flex:1;min-width:0}
-.shop-notice-content h2{margin:0 0 8px;color:#5137df;font-size:21px;padding-right:20px}
-.shop-notice-content p{color:#667085;line-height:1.55;margin:6px 0;font-size:14px}
-.shop-notice-content p b{color:#182238}
-.shop-notice-note{
-    background:#fff8e6;border:1px solid #f4c95d;border-radius:10px;
-    padding:9px 12px;color:#92400e;font-size:13px;margin:10px 0 0;
+.shop-notice-content h2{margin:0 0 8px;color:#5137df;font-size:21px;padding-right:24px}
+.shop-notice-content p{color:#334155;line-height:1.55;margin:6px 0;font-size:14px}
+.shop-notice-badge{
+    display:inline-block;margin:8px 0 10px;padding:7px 14px;
+    background:#fff8e6;border:1px solid #f4c95d;border-radius:50px;
+    color:#a16207;font-weight:bold;font-size:13.5px;
+}
+.shop-notice-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px 12px;margin:8px 0 10px;
+}
+.shop-notice-item{
+    background:#f8fbff;border:1px solid #d9e2ff;
+    border-radius:10px;padding:8px 12px;
+    font-size:13.5px;color:#182238;font-weight:bold;
+}
+.shop-notice-thank{
+    margin-top:10px;padding:9px 12px;
+    background:#fef2f2;border:1px solid #fecaca;border-radius:10px;
+    color:#b91c1c;font-weight:bold;font-size:13.5px;text-align:center;
 }
 .shop-notice-buttons{display:flex;gap:10px;margin-top:14px}
-.shop-notice-buttons button,.shop-notice-buttons a{
-    padding:10px 20px;border-radius:9px;font-weight:bold;
-    text-decoration:none;cursor:pointer;font-size:14px;border:0;
+.shop-notice-buttons button{
+    padding:10px 22px;border-radius:9px;font-weight:bold;
+    cursor:pointer;font-size:14px;border:0;
+    background:#1677ff;color:#fff;
 }
-.shop-stay{background:#f1f3f5;color:#333;border:1px solid #ddd!important}
-.shop-stay:hover{background:#e2e6ea}
-.shop-new{background:#1677ff;color:#fff}
-.shop-new:hover{background:#0d63d8}
+.shop-notice-buttons button:hover{background:#0d63d8}
 
 /* MOBILE */
 @media(max-width:850px){
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .pic{min-height:155px}
 }
-@media(max-width:550px){
+@media(max-width:620px){
     .shop-notice-box{
-        flex-direction:column;text-align:center;
-        padding:24px 18px;gap:12px;
+        flex-direction:column;align-items:center;text-align:center;
+        padding:22px 16px;gap:12px;
     }
     .shop-notice-content h2{padding-right:0}
+    .shop-notice-grid{grid-template-columns:1fr;text-align:left}
     .shop-notice-buttons{justify-content:center}
-    .shop-notice-buttons button,.shop-notice-buttons a{flex:1}
+    .shop-notice-buttons button{width:100%}
 }
 @media(max-width:500px){
     .header{padding:13px 12px;gap:10px}
@@ -274,12 +288,9 @@ button,input{font-family:inherit}
     .notice{margin:0 10px 15px;padding:16px}
     .notice h2{font-size:19px}
     .customer-btn{right:12px;bottom:12px;padding:11px 14px;font-size:14px}
-    .shop-notice-buttons{flex-direction:column}
     .new-shop-banner{width:calc(100% - 20px);margin-left:10px;margin-right:10px;flex-direction:column;gap:8px}
     .new-shop-banner a{width:100%}
     .shop-status-display{margin-left:10px;margin-right:10px}
-    .shop-notice-box{padding:25px 18px}
-    .shop-notice-box h2{font-size:20px}
     .deposit-section{margin-left:10px;margin-right:10px}
     .deposit-heading h2{font-size:20px}
     .deposit-body{padding:10px}
@@ -462,21 +473,25 @@ button,input{font-family:inherit}
 <!-- NÚT KHÁCH HÀNG -->
 <a href="khach-hang.html" class="customer-btn">👤 Khách hàng</a>
 
-<!-- POPUP CHÀO MỪNG SHOPKAROT NẰM NGANG -->
+<!-- POPUP SHOPKAROT NẰM NGANG -->
 <div id="shopNotice" class="shop-notice-overlay">
     <div class="shop-notice-box">
         <button class="shop-notice-close" onclick="closeShopNotice()" aria-label="Đóng">×</button>
         <div class="shop-notice-icon">🎉</div>
         <div class="shop-notice-content">
-            <h2>CHÀO MỪNG ĐẾN VỚI SHOPKAROT</h2>
-            <p>
-                Website chuyên cung cấp <b>acc game Roblox</b> uy tín, giá hợp lý và hỗ trợ nhanh chóng.
-            </p>
-            <div class="shop-notice-note">
-                ⭐ <b>Với chúng tôi, UY TÍN LÀ SỐ 1.</b> Nếu gặp sự cố khi giao dịch, vui lòng liên hệ Admin để được hỗ trợ. Quý khách tiếp tục sử dụng <b>Shop cũ</b> để giao dịch thuận tiện.
+            <h2>🎉 SHOPKAROT</h2>
+            <p>Chào mừng bạn đến với ShopKarot – website chuyên cung cấp acc game Roblox uy tín, giá hợp lý và hỗ trợ nhanh chóng.</p>
+            <div class="shop-notice-badge">⭐ Với chúng tôi, UY TÍN LÀ SỐ 1.</div>
+            <div class="shop-notice-grid">
+                <div class="shop-notice-item">🎮 Chuyên bán acc Roblox đa dạng</div>
+                <div class="shop-notice-item">🎁 Các sản phẩm và túi mù Roblox hấp dẫn</div>
+                <div class="shop-notice-item">⚡ Mua hàng nhanh chóng – tự động</div>
+                <div class="shop-notice-item">🔒 Ưu tiên an toàn và uy tín cho khách hàng</div>
+                <div class="shop-notice-item">💬 Hỗ trợ khách hàng khi gặp vấn đề</div>
             </div>
+            <div class="shop-notice-thank">❤️ Cảm ơn quý khách đã tin tưởng và ủng hộ ShopKarot</div>
             <div class="shop-notice-buttons">
-                <button type="button" class="shop-new" onclick="closeShopNotice()">✅ Đã hiểu & Đóng</button>
+                <button type="button" onclick="closeShopNotice()">Đóng thông báo</button>
             </div>
         </div>
     </div>
